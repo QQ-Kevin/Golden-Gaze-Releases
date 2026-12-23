@@ -1,43 +1,41 @@
-![火眼金睛 · 谁在摸鱼？金睛小猴用放大镜找到了抱着鱼的队友](images/golden-gaze.png)
+![火眼金睛 · 谁在摸鱼？](images/golden-gaze.png)
 
-**[下载最新版 · Windows x64](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)**　·　[第一次使用](#第一次使用)　·　[团队配合](#团队配合)　·　[个人手法](#个人手法)　·　[保存团群海报](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/poster.png)
+**[下载最新版 · Windows x64](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)**　·　**[图文使用说明](guide.md)**　·　[第一次使用](#第一次使用)　·　[软件截图](#软件截图)　·　[保存团群海报](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/poster.png)
 
-**火眼金睛 · Golden Gaze** 是《魔兽世界》国服无限服的本地战斗复盘工具。把日志拖进窗口，选一把首领战，拖出你关心的几秒，就能看到队友打了谁、放了什么技能、哪一刻需要支援。
-
-[![本场排名，拖选时间段，查看伤害、治疗、技能占比和命中率](images/home.png)](images/home.png)
-
-## 团队配合
-
-![全团一起变强 · 转火配合与坦克防护](images/team.png)
-
-| [![逐波查看荆棘转火的队员贡献与首击时间](images/thorns-wave.png)](images/thorns-wave.png) | [![灵感和先祖之力的覆盖率及未覆盖的承伤记录](images/guard.png)](images/guard.png) |
-| --- | --- |
-| **谁先转火，谁打得多？** 第 1 波荆棘出现后，队员 01 只用了 **0.1 秒**就打出第一下，队员 02 贡献了 **75%** 的伤害。点下一波，对照分工看变化。 | **坦克挨打时有防护吗？** 灵感或先祖之力的全程覆盖率是 **40%**。首领的 6 次近战伤害里，有 **3 次**命中时带着增益。勾选「只看未覆盖」核对关键时刻。 |
-
-## 个人手法
-
-![练好每一招 · 技能间隔与增益覆盖](images/technique.png)
-
-**两次影袭之间隔了 7 秒，潜行者在做什么？** 点「提升建议」回到这段时间，可以看到中间用了 6 次剔骨。切割也有一次 5 秒的空档。下一把试试提前留出能量和连击点，再对比两把的切割覆盖。
-
-[![个人提升建议，把转火、技能间隔和增益断档定位到具体事件](images/practice.png)](images/practice.png)
-
-*以上截图来自分享版的模拟战斗，点图可查看大图。实际复盘时，请结合团队分工、资源和控制效果判断。*
+**火眼金睛 · Golden Gaze** 在本机分析《魔兽世界》国服无限服的战斗日志。从一次阵亡、一波转火或一段技能空档，查到当时发生了什么。
 
 ## 第一次使用
 
-1. 打开[版本下载页](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)，展开 **Assets**。第一次试用选 `-portable.zip`，完整解压后双击 `火眼金睛.exe`。想从开始菜单启动，选 `-setup.msi` 安装到当前用户。
-2. 直接启动即可试用奥妮克希亚模拟战斗。点伤害榜的「青岚」，拖选上方曲线，右键曲线恢复整场。
-3. 按 **Ctrl+O** 或拖入自己的 `WoWCombatLog*.txt`。日志通常在游戏客户端的 `Logs` 目录。还没记录时，开团前可启用高级战斗日志，输入 `/combatlog` 开始记录，再次输入会停止。
-4. 左下角选首领和具体场次。按 **Ctrl+K** 搜「藤蔓」「灵感」「手法」，或打开「死亡分析」看阵亡前的几秒。
+1. **下载并启动。** 在[下载页](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)选 `portable.zip`，完整解压后双击 `火眼金睛.exe`。想从开始菜单启动可选 `setup.msi`。两个包任选其一，均自带运行库。[安装与校验](guide.md#安装与更新)
+2. **先用演示数据试一次。** 在左下角选「奥妮克希亚」第 2 把，点伤害榜的「青岚」。下方能看到寒冰箭占 **69.5%**，点命中率可查判定明细。在上方曲线拖选几秒，右键恢复整场。
+3. **换成自己的战斗。** 按 **Ctrl+O** 或拖入游戏 `Logs` 文件夹里的 `WoWCombatLog*.txt`，再选副本和第几把。[还没有日志？从这里开始记录](guide.md#记录与打开日志)
 
-两个包均自带运行库，无需放进游戏插件目录。GitHub 的 **Source code** 归档仅包含公开说明和该版本的页面素材。程序暂未签名，安装前请核实来源，用 PowerShell 的 `Get-FileHash` 与同版本的 `SHA256.txt` 核对。
+[![本场排名，左下选场次，中间选队员，下方看技能占比和命中率](images/home.png)](images/home.png)
 
-<details>
-<summary>分享复盘、反馈问题与更新卸载</summary>
+## 软件截图
 
-日志在本机分析。在「复盘要点」点「导出匿名报告」，截图前勾选「隐藏姓名」并检查文件名。反馈时附上版本号、操作步骤和匿名截图即可，请勿在公开页面上传真实战斗日志。
+下图来自分享版的模拟战斗。点截图看大图，点功能名看操作步骤。
 
-更新前先退出程序。免安装版请把新版完整解压到新目录，个人报告另行保存。安装版运行更高版本的 MSI 升级，可在 Windows「已安装的应用」里卸载。
+| [![全团一起变强 · 转火配合与坦克防护](images/team.png)](#团队配合) | [![练好每一招 · 技能间隔与增益覆盖](images/technique.png)](#个人手法) |
+| --- | --- |
+| [**死亡分析**](guide.md#排查灭团) · 倒地前 10 秒，谁打了最后一下？ | [**施法时间轴**](guide.md#施法时间轴) · 哪次读条被打断了？ |
+| [![死亡分析，回查伤害、治疗、吸收和阵亡前光环](images/deathreview.png)](images/deathreview.png) | [![施法时间轴，查看起手、成功、失败与被打断](images/casttracks.png)](images/casttracks.png) |
+| [**走位回放**](guide.md#走位回放) · 出机制时，队员站在哪？ | [**首领对比**](guide.md#对比与汇总) · 同一段时间，两把差在哪？ |
+| [![走位回放，按职业颜色追踪队员](images/replay.png)](images/replay.png) | [![首领对比，将灭团和击杀场次按时间对齐](images/pair.png)](images/pair.png) |
 
-</details>
+## 团队配合
+
+| [**逐波查转火**](guide.md#召唤转火) | [**核对坦克防护**](guide.md#坦克防护) |
+| --- | --- |
+| [![第 1 波荆棘的首击时间和伤害排名](images/thorns-wave.png)](images/thorns-wave.png) | [![灵感与先祖之力的覆盖率和承伤明细](images/guard.png)](images/guard.png) |
+| 按 **Ctrl+K** 搜「藤蔓」，选「波次对比」再点第 1 波。队员 01 在 **0.1 秒**时率先命中，队员 02 打出了本波 **75%** 的伤害。 | 按 **Ctrl+K** 搜「灵感」，选承伤队员。全程覆盖 **40%**，首领近战造成伤害的 6 次里有 **3 次**带增益。勾「只看未覆盖」查具体时刻。 |
+
+## 个人手法
+
+在伤害榜选队员，点技能表旁的「提升建议」。图中两次影袭相隔 **7 秒**，中间用了 6 次剔骨。点「查看事件」核对动作顺序，再看切割中断的 **5 秒**里能否提前留出资源。[跟着图解查一次技能空档](guide.md#提升建议)
+
+[![个人提升建议，查看转火、切割空档和影袭间隔](images/practice.png)](images/practice.png)
+
+**分享复盘**　到「复盘要点」点「导出匿名报告」。截图前勾选「隐藏姓名」并检查文件名，避免公开真实日志。[更多操作和快捷键](guide.md#快捷键)
+
+[回到第一步](#第一次使用)　·　[图文使用说明](guide.md)　·　[下载最新版](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)
