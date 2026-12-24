@@ -1,8 +1,10 @@
-![火眼金睛 · 谁在摸鱼？](images/golden-gaze.png)
+# 火眼金睛 · 《魔兽世界》国服无限服战斗复盘工具
+
+导入本地战斗日志，查每波转火伤害，回看倒坦前 10 秒，找出自己的施法空档。
 
 **[下载最新版 · Windows x64](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)**　·　**[图文使用说明](guide.md)**　·　[第一次使用](#第一次使用)　·　[软件截图](#软件截图)　·　[保存团群海报](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/poster.png)
 
-**火眼金睛 · Golden Gaze** 在本机分析《魔兽世界》国服无限服的战斗日志。从一次阵亡、一波转火或一段技能空档，查到当时发生了什么。
+![火眼金睛 · 魔兽世界国服无限服战斗复盘 · 谁在摸鱼？](images/golden-gaze.png)
 
 ## 第一次使用
 
