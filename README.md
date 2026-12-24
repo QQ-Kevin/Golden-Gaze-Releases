@@ -2,9 +2,9 @@
 
 **[v0.20.4 更新亮点](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.4)**　逐轮看黑龙吐息，查谁给坦克加了灵感。转火期间的技能断档会单列为「待核对」。
 
-**[下载最新版 · Windows x64](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)**　·　[图文使用说明](guide.md)　·　[14 张匿名实战截图](raid.md)　·　[第一次使用](#第一次使用)　·　[黑龙竖版海报](images/raid/onyxia-poster.png)
+**[下载最新版 · Windows x64](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)**　·　[图文使用说明](guide.md)　·　[14 张匿名实战截图](raid.md)　·　[第一次使用](#第一次使用)　·　[实战案例](#实战案例)
 
-[![火眼金睛 · 海加尔峰实战，6 波荆棘，30 根全打到！](images/raid/hyjal-banner.png)](images/raid/hyjal-banner.png)
+[![魔兽世界 · 国服无限服 | 火眼金睛 · 谁在摸鱼？谁在救场？团队复盘 · 机制分析 · 个人提升](images/golden-gaze-hero.png)](images/golden-gaze-hero.png)
 
 ## 软件截图
 
@@ -14,6 +14,15 @@
 | --- | --- |
 | [![第一波荆棘的队员贡献](images/raid/thorns-wave.png)](images/raid/thorns-wave.png) | [![奥妮克希亚四轮吐息](images/raid/breaths.png)](images/raid/breaths.png) |
 | 第一波有 **13 人**出手，合计 **63,597** 点伤害。点左侧波次，查看队员首击时间和前 5 秒伤害。 | 四轮吐息各有 **3、0、1、3** 次致命命中。第二轮同期阵亡的三名队员，致命技能都是火球术。 |
+
+## 实战案例
+
+[**海加尔峰** · 6 波荆棘，谁先转火救人？](raid.md#海山转火)　·　[**奥妮克希亚** · 吐息时倒下，最后一击是什么？](raid.md#黑龙减员)
+
+<p align="center">
+  <a href="images/raid/hyjal-banner.png"><img src="images/raid/hyjal-banner.png" width="77%" alt="海加尔峰实战横幅，6 波荆棘，30 根全打到！"></a>
+  <a href="images/raid/onyxia-poster.png"><img src="images/raid/onyxia-poster.png" width="20.5%" alt="奥妮克希亚实战海报，4 次吐息，7 次致命命中"></a>
+</p>
 
 ## 团队配合
 
