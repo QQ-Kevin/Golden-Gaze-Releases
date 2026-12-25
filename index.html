@@ -63,19 +63,19 @@
           <p class="summary">逐波查转火，回放走位，找出自己的施法空档。<br>拖入战斗日志，在本机复盘，无需上传。</p>
           <div class="actions">
             <div class="download">
-              <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.17/GoldenGaze-v0.20.17-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
+              <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.18/GoldenGaze-v0.20.18-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
               <button class="main-button phone" data-copy="download"><svg><use href="#copy"/></svg>复制下载地址</button>
               <button id="options" aria-label="选择下载版本" aria-expanded="false" aria-controls="formats"><svg><use href="#angle"/></svg></button>
               <div class="flyout" id="formats" hidden>
                 <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
-                <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.17/GoldenGaze-v0.20.17-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
-                <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.17/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
+                <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.18/GoldenGaze-v0.20.18-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
+                <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.18/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
               </div>
             </div>
             <a class="secondary" href="#cases">体验复盘<svg><use href="#arrow"/></svg></a>
           </div>
           <div class="build-info">
-            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.17</a>
+            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.18</a>
             <span>Windows x64</span><span>自带运行库</span>
           </div>
         </div>
@@ -127,7 +127,7 @@
     <section class="wrap section faq" id="faq">
       <div><h2>常见问题</h2><a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">反馈问题 <svg><use href="#link"/></svg></a></div>
       <div>
-        <details><summary>战斗日志会上传吗？</summary><p>战斗日志在电脑本地分析，断网也能复盘。客户端检查更新会连接 GitHub，不会随请求发送战斗日志、角色名或文件路径。可在右下角关闭启动时自动检查。</p></details>
+        <details><summary>战斗日志会上传吗？</summary><p>日志只在本机分析，断网也能复盘。检查更新时会访问 GitHub。客户端右下角的「使用统计」默认关闭，只有你主动开启后才会发送随机标识、版本、功能使用次数与时长、导入导出结果和错误类别等数据。统计不含日志、角色名或文件路径，随时可以关闭。官网统计单独选择。</p></details>
         <details><summary>该选免安装版还是安装版？</summary><p>想先试用就选 ZIP，需要桌面和开始菜单入口就选 MSI。两种都适用于 Windows x64，自带运行库。GitHub 的 Source code 压缩包里没有客户端。</p></details>
         <details><summary>下载后提示“未知发布者”怎么办？</summary><p>目前客户端的更新清单带独立签名，程序包本身没有 Windows 发布者签名。请先核实下载来源，并对照同版本的 SHA256.txt 检查文件。校验不符时停止安装。<a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#安装与更新">查看校验步骤</a></p></details>
         <details><summary>为什么找不到上一场战斗？</summary><p>无限服的日志通常保存在 <code>World of Warcraft\_forever_\Logs\</code>，按修改时间找开团当晚的文件。<code>/combatlog</code> 是开关，重复输入会停止记录。没有记录的战斗无法补录，可以先用演示数据试用。</p></details>
@@ -160,6 +160,8 @@
     <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
     <h2 id="updates-title">更新日志</h2>
     <section id="releases">
+      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.18">v0.20.18　自愿使用统计 <svg><use href="#link"/></svg></a></h3>
+      <p>新增「使用统计」，默认关闭。愿意帮助改进复盘功能时，可在客户端右下角查看详情并开启，随时可以关闭。战斗日志仍在本机分析。</p>
       <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.17">v0.20.17　团长摘要与变化追踪 <svg><use href="#link"/></svg></a></h3>
       <p>对照近几把的减员、防护、打断和转火，点数字回看具体事件。死亡分析增加个人自保和同期治疗记录。</p>
       <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.5">v0.20.5　换坦衔接与团长复盘 <svg><use href="#link"/></svg></a></h3>
