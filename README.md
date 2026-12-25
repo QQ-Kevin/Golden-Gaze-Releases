@@ -6,7 +6,7 @@
 
 **[下载最新版 · Windows x64](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)**　·　[第一次使用](#第一次使用)　·　[图文使用说明](guide.md)　·　[16 张匿名实战截图](raid.md)
 
-[![魔兽世界 · 国服无限服 | 火眼金睛 · 谁在摸鱼？谁在救场？团队复盘 · 机制分析 · 个人提升](images/golden-gaze-hero.png)](images/golden-gaze-hero.png)
+[![魔兽世界 · 国服无限服 | 火眼金睛 · 谁在摸鱼？谁在救场？团队复盘 · 机制分析 · 个人提升](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/golden-gaze-hero.png)](images/golden-gaze-hero.png)
 
 ## 实战案例
 
@@ -15,7 +15,7 @@
 | [**海山转火**](guide.md#召唤转火) · 每波荆棘谁先打、谁打得多？ | [**黑龙减员**](guide.md#黑龙复盘) · 吐息时倒下，真是吐息打死的吗？ |
 | --- | --- |
 | 6 波、30 根荆棘。第一波 **13 人**出手，共打了 **63,597** 点伤害。选一波就能看每个人的首击时间、前 5 秒伤害和总伤害。 | 第二轮吐息期间倒了 **3 人**，最后一击**全是火球术**。按轮次看吐息命中，再回到死亡记录，逐笔核对伤害和治疗。 |
-| [![第一波荆棘的队员贡献、首击时间和伤害排名](images/raid/thorns-wave.png)](images/raid/thorns-wave.png) | [![奥妮克希亚四轮吐息，第二轮没有吐息致命命中](images/raid/breaths.png)](images/raid/breaths.png) |
+| [![第一波荆棘的队员贡献、首击时间和伤害排名](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/thorns-wave.png)](images/raid/thorns-wave.png) | [![奥妮克希亚四轮吐息，第二轮没有吐息致命命中](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/breaths.png)](images/raid/breaths.png) |
 | [对比第 4 把灭团和第 5 把击杀](raid.md#海山转火) | [回看走位、两发火球和中间的一次急救](raid.md#黑龙减员) |
 
 ## 光环覆盖
@@ -24,7 +24,7 @@
 
 在[坦克防护](guide.md#坦克防护)里选「灵感 / 先祖任一」，**鼠标停在坦克名字上**，就能看到每个人给了什么、覆盖了多久。队员 34 的先祖坚韧覆盖了 **19.2%** 的接怪时间，队员 07 的灵感覆盖了 **13.4%**。合计时重叠部分只算一次。
 
-[![鼠标停在坦克队员 01 的名字上，弹出灵感和先祖坚韧的总覆盖率、4 名施加者明细及受击时覆盖次数](images/raid/tank-hover.gif)](images/raid/tank-hover.gif)
+[![鼠标停在坦克队员 01 的名字上，弹出灵感和先祖坚韧的总覆盖率、4 名施加者明细及受击时覆盖次数](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/tank-hover.gif)](images/raid/tank-hover.gif)
 
 [放大看 4 名施加者的明细](images/raid/aura-providers.png)　·　[按施加者筛选其他光环](guide.md#按施加者查看光环)　·　[血线掉下去，谁先抬了一口？](raid.md#团队配合)
 
@@ -32,7 +32,7 @@
 
 **切割断了 74.9 秒和 15.9 秒，先看哪一段？** 队员 12 在较短的空档里用了两次刺骨，值得先回看当时的连击点和能量。较长的那段里，他打过黑龙和雏龙，系统把它单列为「待核对」，方便结合转火分工判断。[查看提升建议的判断条件](guide.md#提升建议)
 
-[![队员 12 的两次切割空档，一次建议回看，另一次因多个目标待核对](images/raid/context.png)](images/raid/context.png)
+[![队员 12 的两次切割空档，一次建议回看，另一次因多个目标待核对](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/context.png)](images/raid/context.png)
 
 [查看技能占比和命中率](guide.md#命中率)　·　[合并 55 只雏龙看伤害](raid.md#个人手法)　·　[对照施法时间轴](guide.md#施法时间轴)
 
@@ -40,8 +40,8 @@
 <summary>海加尔峰与黑龙实战海报</summary>
 
 <p align="center">
-  <a href="images/raid/hyjal-banner.png"><img src="images/raid/hyjal-banner.png" width="77%" alt="海加尔峰实战横幅，6 波荆棘，30 根全打到！"></a>
-  <a href="images/raid/onyxia-poster.png"><img src="images/raid/onyxia-poster.png" width="20.5%" alt="奥妮克希亚实战海报，4 次吐息，7 次致命命中"></a>
+  <a href="images/raid/hyjal-banner.png"><img src="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/hyjal-banner.png" width="77%" alt="海加尔峰实战横幅，6 波荆棘，30 根全打到！"></a>
+  <a href="images/raid/onyxia-poster.png"><img src="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/onyxia-poster.png" width="20.5%" alt="奥妮克希亚实战海报，4 次吐息，7 次致命命中"></a>
 </p>
 
 </details>
