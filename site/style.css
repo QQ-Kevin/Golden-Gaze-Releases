@@ -164,6 +164,14 @@ dialog p { font-size:15px }
 .original #large { cursor:zoom-out; max-height:none; max-width:none }
 #status { margin:0 auto; top:auto; bottom:30px; background:var(--gold); color:#241906; border-radius:10px; border:0; font-weight:bold; padding:11px 20px; pointer-events:none; box-shadow:0 3px 24px #0008 }
 textarea { background:var(--bg); color:inherit; width:100%; font:inherit; padding:10px; margin-top:16px }
+#stats-notice { background:#101d33; border-top:1px solid #556b88; position:sticky; bottom:0; z-index:4; font-size:14px; box-shadow:0 -12px 30px #03091155 }
+#stats-notice .wrap { padding-block:12px; display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px }
+#stats-notice p { flex:1 1 380px; color:#d4e0ee }
+#stats-detail { color:var(--gold); text-decoration:underline }
+#stats-notice .wrap div,#stats-info div { display:flex; gap:12px; margin-left:auto }
+[data-consent] { padding:7px 15px; font-size:14px; min-height:42px; color:var(--gold); border:1px solid #b79960; border-radius:9px }
+[data-consent]:hover { background:#35302e }
+#stats-state { color:var(--gold) }
 
 @media(max-width:1120px) {
   :root { --gutter:4.7vw; --nav:68px }

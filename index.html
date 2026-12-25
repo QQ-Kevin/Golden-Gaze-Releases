@@ -12,6 +12,7 @@
   <link rel="icon" href="site/monkey.svg" type="image/svg+xml">
   <link rel="preload" href="images/golden-gaze-hero.png" as="image">
   <link rel="stylesheet" href="site/style.css">
+  <script src="site/usage.js" defer></script>
   <script src="site/site.js" defer></script>
 </head>
 <body id="home">
@@ -137,10 +138,24 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="#home"><img src="site/monkey.svg" width="36" height="36" alt="">火眼金睛</a>
-      <div><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">下载最新版</a><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">问题反馈</a><button data-copy="share">分享给队友 <svg><use href="#copy"/></svg></button></div>
+      <div><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">下载最新版</a><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">问题反馈</a><button data-copy="share">分享给队友 <svg><use href="#copy"/></svg></button><button id="stats-options" hidden>统计偏好</button></div>
       <p>Golden Gaze · 玩家独立开发的免费复盘工具，与暴雪娱乐及游戏运营方无隶属关系。</p>
     </div>
   </footer>
+  <aside id="stats-notice" aria-label="可选使用统计" hidden>
+    <div class="wrap">
+      <p>愿意帮助改进官网吗？开启后按随机浏览器标识统计访问、渠道、答题和下载等点击。<button id="stats-detail">查看说明</button></p>
+      <div><button data-consent="no">不参加</button><button data-consent="yes">同意统计</button></div>
+    </div>
+  </aside>
+  <dialog id="stats-info" aria-labelledby="stats-title">
+    <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <h2 id="stats-title">官网统计偏好</h2>
+    <p id="stats-state"></p>
+    <p>同意后，浏览器会保存一个随机标识。火眼金睛通过 Cloudflare 接收这个标识、预设渠道类别和访问、案例答题、下载、支持、反馈、分享等操作次数，用来改进网站。不收集答案、完整网址、来源网址、战斗日志或游戏身份。</p>
+    <p>按天汇总保存 90 天，首次参与日期保留至连续 90 天不活跃。关闭后清除本地标识并停止发送，已有统计按原期限清理。此选择仅用于官网，不影响下载与复盘。</p>
+    <div><button data-consent="no">关闭统计</button><button data-consent="yes">开启统计</button></div>
+  </dialog>
   <dialog id="updates" aria-labelledby="updates-title">
     <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
     <h2 id="updates-title">更新日志</h2>
