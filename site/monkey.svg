@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="fur" x2=".28" y2="1">
+      <stop stop-color="#fff18a"/><stop offset=".45" stop-color="#ffb522"/><stop offset="1" stop-color="#ef5815"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#fffce1"/><stop offset="1" stop-color="#ffc37e"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#572512" stroke-linejoin="round" stroke-width="1.8">
+    <circle cx="10" cy="38" r="9" fill="#ffa146"/><circle cx="54" cy="38" r="9" fill="#ffa146"/>
+    <path d="M11 34Q3 33 10 42M53 34Q61 33 54 42" fill="none" stroke="#dc5435" stroke-width="4"/>
+    <path d="M11 27L6 15Q9 18 16 16Q19 10 25 9L20 5Q29 2 36 8L34 2Q44 5 48 16Q55 17 57 11L54 32Q55 39 52 43L57 45L50 48L53 52L42 54L32 61L22 54L11 52L14 47L7 45L12 42Q9 35 11 27Z" fill="url(#fur)" stroke="#ffa62b"/>
+    <path d="M32 32C12 14 8 39 19 44C15 51 25 56 32 56C40 56 49 51 45 44C57 37 50 14 32 32Z" fill="url(#face)" stroke="#dc6923"/>
+    <path d="M13 25Q32 14 51 25L52 20Q32 11 12 20Z" fill="#ffe66d" stroke="#8a3c13"/>
+    <circle cx="32" cy="20" r="6" fill="#ffda55" stroke="#a25111"/>
+    <circle cx="32" cy="20" r="3.6" fill="#27e8d3" stroke="#09696b"/>
+    <path d="M17 30L29 37Q28 44 22 42Q17 40 17 30ZM47 30L35 37Q36 44 42 42Q47 40 47 30Z" fill="white" stroke-width="2.4"/>
+    <path d="M23 35V38M41 35V38" stroke-width="4.8" stroke-linecap="round"/>
+    <path d="M29 43H35L32 46Z" stroke="none" fill="#8f3425"/>
+    <path d="M27 48Q32 52 38 47" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

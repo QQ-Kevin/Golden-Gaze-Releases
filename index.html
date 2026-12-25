@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1e">
+  <title>火眼金睛 · 魔兽世界国服无限服战斗日志复盘工具</title>
+  <meta name="description" content="火眼金睛是免费的 Windows 战斗日志复盘工具。回看魔兽世界国服无限服团本的死亡、转火、坦克防护与个人手法。日志在本机分析，内置模拟战斗。">
+  <meta property="og:title" content="火眼金睛 · 魔兽世界国服无限服战斗复盘">
+  <meta property="og:description" content="回看倒地前 10 秒，查清每一波转火。免费下载 Windows 版，战斗日志无需上传。">
+  <meta property="og:image" content="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/golden-gaze-hero.png">
+  <link rel="icon" href="site/monkey.svg" type="image/svg+xml">
+  <link rel="preload" href="images/golden-gaze-hero.png" as="image">
+  <link rel="stylesheet" href="site/style.css">
+  <script src="site/site.js" defer></script>
+</head>
+<body id="home">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m1.5 4 9-1.3V11h-9zm10.6-1.5L22.5 1v10H12.1zM1.5 12.6h9V21l-9-1.3zm10.6 0h10.4V23l-10.4-1.7z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.2c-3.24.7-3.92-1.38-3.92-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.73.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.38.98.1-.75.4-1.27.74-1.56-2.59-.3-5.3-1.3-5.3-5.75 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.2a11.2 11.2 0 0 1 5.82 0c2.23-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.78.12 3.08.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.74.41.36.79 1.07.79 2.15v3.22c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.4 5.5a5.5 5.5 0 0 0-7.8 0l-.6.7-.6-.7a5.5 5.5 0 1 0-7.8 7.8l8.4 8 8.4-8a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="skull" viewBox="0 0 24 24"><path d="M7 17c-2.6 0-4-2.7-4-6a9 9 0 1 1 18 0c0 3.3-1.5 6-4 6v4H7zM10.4 19v2m3.2-2v2"/><circle cx="8.5" cy="11.5" r="1.6"/><circle cx="15.5" cy="11.5" r="1.6"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.6 5.4v6.2q0 5.9 8.4 10.4 8.4-4.5 8.4-10.4V5.4Z M12 8v8m-4-4h8"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 8-9m-6 0h6v6"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="6" r="2.6"/><path d="M7.6 18H18a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h10"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2.5-10-2v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2v15"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="site/monkey.svg" width="45" height="45" alt="">火眼金睛</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#cases">实战复盘</a>
+        <a href="#start">使用指南</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases" data-dialog="updates">更新日志</a>
+      </nav>
+      <div class="tools">
+        <a class="github" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases" aria-label="GitHub 项目主页"><svg><use href="#github"/></svg><span>GitHub</span></a>
+        <a class="support" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues" data-dialog="support"><svg><use href="#heart"/></svg>支持项目</a>
+        <button id="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="art" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">魔兽世界 · 国服无限服</p>
+          <h1 id="title">火眼金睛</h1>
+          <p class="headline">打完团，把倒地前 10 秒看明白</p>
+          <p class="summary">逐波查转火，回放走位，找出自己的施法空档。<br>拖入战斗日志，在本机复盘，无需上传。</p>
+          <div class="actions">
+            <div class="download">
+              <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.17/GoldenGaze-v0.20.17-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
+              <button class="main-button phone" data-copy="download"><svg><use href="#copy"/></svg>复制下载地址</button>
+              <button id="options" aria-label="选择下载版本" aria-expanded="false" aria-controls="formats"><svg><use href="#angle"/></svg></button>
+              <div class="flyout" id="formats" hidden>
+                <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
+                <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.17/GoldenGaze-v0.20.17-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
+                <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.17/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
+              </div>
+            </div>
+            <a class="secondary" href="#cases">体验复盘<svg><use href="#arrow"/></svg></a>
+          </div>
+          <div class="build-info">
+            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.17</a>
+            <span>Windows x64</span><span>自带运行库</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="cases" class="wrap section">
+      <div class="section-heading">
+        <h2>实战复盘</h2>
+        <a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/raid.md">完整实战图册 <svg><use href="#link"/></svg></a>
+      </div>
+      <div class="categories" aria-label="复盘主题" role="group">
+        <button aria-pressed="true" data-case="death"><svg><use href="#skull"/></svg>死亡分析</button>
+        <button aria-pressed="false" data-case="thorns"><svg><use href="#target"/></svg>召唤转火</button>
+        <button aria-pressed="false" data-case="guard"><svg><use href="#shield"/></svg>坦克防护</button>
+        <button aria-pressed="false" data-case="replay"><svg><use href="#route"/></svg>走位回放</button>
+        <button aria-pressed="false" data-case="practice"><svg><use href="#chart"/></svg>个人提升</button>
+      </div>
+      <div class="showcase">
+        <div class="question" aria-live="polite">
+          <p class="place" id="encounter">奥妮克希亚的巢穴</p>
+          <h3 id="question">第二轮吐息前后倒了 3 人，几个是被吐息击杀的？</h3>
+          <div id="answers" role="group" aria-labelledby="question"></div>
+          <noscript>0 人。这三人的最后一击都是火球术。其他案例请看完整实战图册。<style>.categories,#options,[data-copy],#nav-toggle{display:none}</style></noscript>
+          <div id="result" hidden><strong id="verdict"></strong><p id="explanation"></p></div>
+          <div class="case-actions">
+            <a id="case-link" class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#黑龙复盘">查看操作步骤 <svg><use href="#arrow"/></svg></a>
+            <button class="more" data-copy="challenge"><svg><use href="#copy"/></svg>发给队友猜</button>
+          </div>
+        </div>
+        <figure>
+          <a href="images/raid/breaths.png" class="screen" id="preview" aria-label="放大实战截图"><img id="shot" src="images/raid/breaths.png" alt="黑龙四轮吐息与致命记录" width="2109" height="1360"><span><svg><use href="#zoom"/></svg></span></a>
+          <figcaption><span>匿名实战 · 点击图片放大</span><div id="views"></div></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="guide section" id="start">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>第一次使用</h2>
+          <a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md"><svg><use href="#book"/></svg>图文使用说明 <svg><use href="#link"/></svg></a>
+        </div>
+        <ol class="steps">
+          <li><h3>打开程序</h3><p>下载免安装版，把 ZIP 完整解压到一个文件夹，双击「火眼金睛.exe」。不用放进游戏插件目录。</p><a class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">前往下载页 <svg><use href="#link"/></svg></a></li>
+          <li><h3>用演示数据查一次阵亡</h3><p>点「演示数据」，在「全部战斗」里选「黑喉要塞 → 副本总览」。打开「死亡分析」，看青岚倒地前的护盾和最后一击。</p><a class="inline" href="images/deathreview.png" id="demo">对照演示截图 <svg><use href="#zoom"/></svg></a></li>
+          <li><h3>导入自己的战斗</h3><p>开团前启用高级战斗日志。确认没有在记录后，输入 <code>/combatlog</code>。打完团，把 Logs 文件夹里的 <code>WoWCombatLog*.txt</code> 拖进窗口。</p><button class="inline" data-copy="command">复制记录命令 <svg><use href="#copy"/></svg></button></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap section faq" id="faq">
+      <div><h2>常见问题</h2><a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">反馈问题 <svg><use href="#link"/></svg></a></div>
+      <div>
+        <details><summary>战斗日志会上传吗？</summary><p>战斗日志在电脑本地分析，断网也能复盘。客户端检查更新会连接 GitHub，不会随请求发送战斗日志、角色名或文件路径。可在右下角关闭启动时自动检查。</p></details>
+        <details><summary>该选免安装版还是安装版？</summary><p>想先试用就选 ZIP，需要桌面和开始菜单入口就选 MSI。两种都适用于 Windows x64，自带运行库。GitHub 的 Source code 压缩包里没有客户端。</p></details>
+        <details><summary>下载后提示“未知发布者”怎么办？</summary><p>目前客户端的更新清单带独立签名，程序包本身没有 Windows 发布者签名。请先核实下载来源，并对照同版本的 SHA256.txt 检查文件。校验不符时停止安装。<a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#安装与更新">查看校验步骤</a></p></details>
+        <details><summary>为什么找不到上一场战斗？</summary><p>无限服的日志通常保存在 <code>World of Warcraft\_forever_\Logs\</code>，按修改时间找开团当晚的文件。<code>/combatlog</code> 是开关，重复输入会停止记录。没有记录的战斗无法补录，可以先用演示数据试用。</p></details>
+        <details><summary>怎么把复盘结果发给队友？</summary><p>在「复盘要点」选择「导出匿名报告」，或者预览并保存团长复盘图。分享前请先征得相关玩家许可，检查图片、文件名和文字，不要公开他人的原始日志。实战案例来自匿名记录，内置演示是另一组模拟战斗。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#home"><img src="site/monkey.svg" width="36" height="36" alt="">火眼金睛</a>
+      <div><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">下载最新版</a><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">问题反馈</a><button data-copy="share">分享给队友 <svg><use href="#copy"/></svg></button></div>
+      <p>Golden Gaze · 玩家独立开发的免费复盘工具，与暴雪娱乐及游戏运营方无隶属关系。</p>
+    </div>
+  </footer>
+  <dialog id="updates" aria-labelledby="updates-title">
+    <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <h2 id="updates-title">更新日志</h2>
+    <section id="releases">
+      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.17">v0.20.17　团长摘要与变化追踪 <svg><use href="#link"/></svg></a></h3>
+      <p>对照近几把的减员、防护、打断和转火，点数字回看具体事件。死亡分析增加个人自保和同期治疗记录。</p>
+      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.5">v0.20.5　换坦衔接与团长复盘 <svg><use href="#link"/></svg></a></h3>
+      <p>逐轮核对嘲讽和接手首刀，回看深穴八场首领战。汇总近五把反复出现的问题，导出匿名团长复盘图。</p>
+      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.4">v0.20.4　黑龙复盘与个人提升 <svg><use href="#link"/></svg></a></h3>
+      <p>逐轮核对吐息与火球术。转火、位移等可能影响续期的片段单独列为「待核对」。</p>
+      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.0">v0.20.0　连续减员与波次复盘 <svg><use href="#link"/></svg></a></h3>
+      <p>从首次连续减员回看关键事件，按波次比较转火。分享版支持在客户端内检查更新。</p>
+    </section>
+    <a class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases">所有正式版本 <svg><use href="#link"/></svg></a>
+  </dialog>
+  <dialog id="support" aria-labelledby="support-title">
+    <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <img src="site/monkey.svg" width="64" height="64" alt="">
+    <h2 id="support-title">支持火眼金睛</h2>
+    <p>如果这次复盘帮大家找到了原因，欢迎把火眼金睛分享给下一位开团的朋友。</p>
+    <button class="main-button" data-copy="share"><svg><use href="#copy"/></svg>复制分享文案</button>
+    <h3>一起改进复盘体验</h3>
+    <p>遇到问题，请在 GitHub 留下版本号、操作步骤和看到的现象。请勿上传原始日志、角色名或个人信息。</p>
+    <a class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">反馈问题或建议 <svg><use href="#link"/></svg></a>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="caption">
+    <div class="viewer-head"><span id="caption"></span><button id="scale" aria-pressed="false">原图大小</button><button class="dismiss" aria-label="关闭图片"><svg><use href="#close"/></svg></button></div>
+    <div class="viewport"><img id="large" alt=""></div>
+  </dialog>
+  <dialog id="manual" aria-labelledby="copy-title">
+    <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <h3 id="copy-title">请手动复制以下内容</h3>
+    <textarea aria-label="待复制内容" readonly rows="5"></textarea>
+  </dialog>
+  <div id="status" popover="manual" role="status"></div>
+</body>
+</html>
