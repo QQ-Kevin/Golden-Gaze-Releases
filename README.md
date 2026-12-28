@@ -10,6 +10,8 @@
 
 [**▶ 看六个实战案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
 
+**[v0.20.31](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.31)**　从顶部切换首领战、击杀或灭团。打开[增益检查](guide.md#增益检查)核对食物、合剂、祝福和用药时间，点[提升建议](guide.md#提升建议)回看具体操作，看看下把怎么调整。
+
 ## 这把怎么灭的？下把怎么打？
 
 **团长**　逐波查转火，回放灭团前的站位。倒坦了，可以查致命一击前坦克身上有哪些减伤，谁给了灵感或先祖坚韧。
