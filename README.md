@@ -10,12 +10,18 @@
 
 [**▶ 看六个实战案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
 
-## 从整晚排名查到倒地前 10 秒
+## 这把怎么灭的？下把怎么打？
 
-打开日志先选 **首领战**，在同一行查看全部尝试和击杀场次的排名、DPS。按 **Ctrl+G** 切到 **全部击杀**，再点队员看技能占比和命中率。翻看旧战斗时，后台仍能跟读新记录。
+**团长**　逐波查转火，回放灭团前的站位。倒坦了，可以查致命一击前坦克身上有哪些减伤，谁给了灵感或先祖坚韧。
+
+**队员**　对比每把的 DPS，找出技能断档的那几秒。对照当时的转火和走位，看看哪些空档有机会补上。
+
+开团时实时跟读，打完直接在本机复盘，**战斗日志无需上传**。
 
 <details>
 <summary>查看首领 DPS 排名示例</summary>
+
+选 **首领战**，在同一行对比全部尝试和击杀场次的排名、DPS。按 **Ctrl+G** 切到 **全部击杀**，再点队员看技能占比和命中率。
 
 <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github">
   <picture>
