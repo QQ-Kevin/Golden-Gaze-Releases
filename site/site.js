@@ -11,12 +11,12 @@
   const cases = {
     ranks: {
       name: '海加尔峰 · 首领战 DPS',
-      question: '整晚 19 场首领战，只看 9 场击杀，团队 DPS 怎么变？',
-      choices: ['上升', '下降', '不变'], answer: 0,
-      fact: '这次从 6,466.6 升到 6,906.4。',
-      detail: '在「首领战」切换「全部」与「仅击杀」，对比两张榜。按总伤害排名，同时显示 DPS。统计包含战斗中的召唤物，排除场外小怪。换范围后匿名编号可能变化。',
+      question: '只看击杀，谁升到了第 5 名？',
+      choices: ['队员 12', '队员 15', '名次没变'], answer: 0,
+      fact: '队员 12 的 DPS 从 471.8 升到 528.4。',
+      detail: '算上 10 场灭团，队员 15 以 492.9 DPS 领先队员 12。只看击杀，队员 15 是 495.0 DPS，排在第 6。打开日志后先选「首领战」，对照同一行的全部 DPS 和击杀 DPS。点左上角「战斗范围」切到「全部击杀」，点队员查技能构成，再按同一范围逐场复盘。',
       section: '对比与汇总',
-      images: [['boss-all','全部 19 场','海加尔峰全部首领战的伤害和 DPS'], ['boss-kills','仅击杀 9 场','海加尔峰仅击杀场次的伤害和 DPS']]
+      images: [['boss-all','全部 19 场','海加尔峰个人 DPS 对比，按全部 19 场排序'], ['boss-kills','仅击杀 9 场','海加尔峰个人 DPS 对比，按 9 场击杀排序']]
     },
     death: {
       name: dragon,
@@ -123,10 +123,10 @@
   }).observe(stage);
   function setTour(images) {
     const views = buttons(byId('views'), images.map(image => image[1]), i =>
-      seek(steps.findIndex(s => s.button === views[i]) + (images[i][0].startsWith('boss-') ? 1 : 0)));
+      seek(steps.findIndex(s => s.button === views[i])));
     steps = images.flatMap(([name,,description], i) =>
       Array.from({length:tour.count(name)}, (_,index) => ({name,index,button:views[i],description})));
-    showStep(paused && images[0][0] === 'boss-all' ? 1 : 0);
+    showStep(0);
   }
   const topics = document.querySelectorAll('[data-case]');
   function selectCase(topic) {
@@ -238,6 +238,11 @@
     link.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
+      const order = e.target.closest('[data-sort]');
+      if (link === stage && order) {
+        byId('views').children[order.dataset.sort].click();
+        return;
+      }
       large.alt = byId('caption').textContent = link.id !== 'demo' ? byId('shot').alt : '演示数据 · 青岚阵亡前 10 秒';
       large.src = link.id === 'demo' && !motion.matches ? demoMovie : link.href;
       resizeImage(false);

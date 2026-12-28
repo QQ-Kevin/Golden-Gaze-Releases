@@ -7,14 +7,14 @@
   <title>火眼金睛 · 魔兽世界国服无限服战斗日志复盘工具</title>
   <meta name="description" content="火眼金睛是免费的 Windows 战斗日志复盘工具。对比魔兽世界国服无限服团本的首领战 DPS，回看死亡、转火、坦克防护与个人手法。日志在本机分析，内置模拟战斗。">
   <meta property="og:title" content="火眼金睛 · 魔兽世界国服无限服战斗复盘">
-  <meta property="og:description" content="切换全部首领和仅击杀的 DPS 榜，逐波查转火。免费下载 Windows 版，战斗日志无需上传。">
+  <meta property="og:description" content="对比全部首领和仅击杀的个人 DPS 与排名，逐波查转火。免费下载 Windows 版，战斗日志无需上传。">
   <meta property="og:image" content="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/golden-gaze-hero.png">
   <link rel="icon" href="site/monkey.svg" type="image/svg+xml">
   <link rel="preload" href="images/golden-gaze-hero.png" as="image">
-  <link rel="stylesheet" href="site/style.css?v=home-dps-1">
-  <script src="site/usage.js?v=home-dps-1" defer></script>
-  <script src="site/tours.js?v=home-dps-1" defer></script>
-  <script src="site/site.js?v=home-dps-1" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=home-dps-2">
+  <script src="site/usage.js?v=home-dps-2" defer></script>
+  <script src="site/tours.js?v=home-dps-2" defer></script>
+  <script src="site/site.js?v=home-dps-2" defer></script>
 </head>
 <body id="home">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -62,22 +62,22 @@
           <p class="eyebrow">魔兽世界 · 国服无限服战斗复盘</p>
           <h1 id="title">火眼金睛</h1>
           <p class="headline">从整晚的输出榜，查到倒地前 10 秒</p>
-          <p class="summary">首领战 DPS 榜，一键切换<strong>全部尝试</strong>和<strong>仅击杀</strong>。<br>点开队员，查技能命中率、转火伤害和施法空档。</p>
+          <p class="summary">首领战 DPS 榜，并排对比<strong>全部尝试</strong>和<strong>仅击杀</strong>。<br>点开队员，查技能命中率、转火伤害和施法空档。</p>
           <div class="actions">
             <div class="download">
-              <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.21/GoldenGaze-v0.20.21-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
+              <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/GoldenGaze-v0.20.30-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
               <button class="main-button phone" data-copy="download"><svg><use href="#copy"/></svg>复制下载地址</button>
               <button id="options" aria-label="选择下载版本" aria-expanded="false" aria-controls="formats"><svg><use href="#angle"/></svg></button>
               <div class="flyout" id="formats" hidden>
                 <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
-                <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.21/GoldenGaze-v0.20.21-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
-                <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.21/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
+                <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/GoldenGaze-v0.20.30-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
+                <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
               </div>
             </div>
             <a class="secondary" href="#cases">看 DPS 榜<svg><use href="#arrow"/></svg></a>
           </div>
           <div class="build-info">
-            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.21</a>
+            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.30</a>
             <span>Windows x64</span><span>日志在本机分析</span>
           </div>
         </div>
@@ -118,9 +118,9 @@
       <div class="showcase" id="case-content">
         <div class="question" aria-live="polite">
           <p class="place" id="encounter">海加尔峰 · 首领战 DPS</p>
-          <h3 id="question">整晚 19 场首领战，只看 9 场击杀，团队 DPS 怎么变？</h3>
+          <h3 id="question">只看击杀，谁升到了第 5 名？</h3>
           <div id="answers" role="group" aria-labelledby="question"></div>
-          <noscript>全部 19 场的团队 DPS 为 6,466.6，仅击杀 9 场为 6,906.4。按总伤害排名，场外小怪不计入。<style>.categories,#options,[data-copy],#nav-toggle{display:none}</style></noscript>
+          <noscript>队员 12 从全部 19 场的第 6 名（471.8 DPS）升到仅击杀 9 场的第 5 名（528.4 DPS）。<a href="images/raid/boss-kills.png">查看击杀原图</a><style>.categories,#options,[data-copy],#nav-toggle{display:none}</style></noscript>
           <div id="result" hidden><strong id="verdict"></strong><p id="explanation"></p></div>
           <div class="case-actions">
             <a id="case-link" class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#对比与汇总">查看操作步骤 <svg><use href="#arrow"/></svg></a>
@@ -130,7 +130,7 @@
         <figure>
           <a href="images/raid/boss-all.png" class="screen" id="preview" aria-label="查看完整首领战排名">
             <span class="cue"></span><strong class="finding"></strong>
-            <span class="lens"><img id="shot" src="images/raid/boss-all.png" alt="海加尔峰全部首领战的团队伤害和 DPS"><span class="spot"></span></span>
+            <span class="lens"><img id="shot" src="images/motion/boss-ranks-still.png" alt="海加尔峰两张首领榜的前六名和个人 DPS"><span class="spot"></span></span>
             <span class="clockbar"></span>
           </a>
           <figcaption>
@@ -153,7 +153,7 @@
         </div>
         <ol class="steps">
           <li><h3>打开程序</h3><p>下载免安装版，把 ZIP 完整解压到一个文件夹，双击「火眼金睛.exe」。不用放进游戏插件目录。</p><a class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">前往下载页 <svg><use href="#link"/></svg></a></li>
-          <li><h3>用演示数据查一次阵亡</h3><p>点「演示数据」，在「全部战斗」里选「黑喉要塞 → 副本总览」。打开「死亡分析」，看青岚倒地前的护盾和最后一击。</p><a class="inline" href="images/deathreview.png" id="demo">看阵亡前的演示 <svg><use href="#zoom"/></svg></a></li>
+          <li><h3>用演示数据查一次阵亡</h3><p>点「演示数据」，在选场页搜索「枯颌」。点开这场战斗，进「死亡分析」核对青岚倒地前的治疗和最后一击。</p><a class="inline" href="images/deathreview.png" id="demo">看阵亡前的演示 <svg><use href="#zoom"/></svg></a></li>
           <li><h3>导入自己的战斗</h3><p>开团前启用高级战斗日志。确认没有在记录后，输入 <code>/combatlog</code>。打完团，把 Logs 文件夹里的 <code>WoWCombatLog*.txt</code> 拖进窗口。</p><button class="inline" data-copy="command">复制记录命令 <svg><use href="#copy"/></svg></button></li>
         </ol>
       </div>
@@ -165,7 +165,8 @@
         <details><summary>该选免安装版还是安装版？</summary><p>想先试用就选 ZIP，需要桌面和开始菜单入口就选 MSI。两种都适用于 Windows x64，自带运行库。GitHub 的 Source code 压缩包里没有客户端。</p></details>
         <details><summary>下载后提示“未知发布者”怎么办？</summary><p>目前客户端的更新清单带独立签名，程序包本身没有 Windows 发布者签名。请先核实下载来源，并对照同版本的 SHA256.txt 检查文件。校验不符时停止安装。<a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#安装与更新">查看校验步骤</a></p></details>
         <details><summary>为什么找不到上一场战斗？</summary><p>无限服的日志通常保存在 <code>World of Warcraft\_forever_\Logs\</code>，按修改时间找开团当晚的文件。<code>/combatlog</code> 是开关，重复输入会停止记录。没有记录的战斗无法补录，可以先用演示数据试用。</p></details>
-        <details><summary>怎么把复盘结果发给队友？</summary><p>在「复盘要点」选择「导出匿名报告」，或者预览并保存团长复盘图。分享前请先征得相关玩家许可，检查图片、文件名和文字，不要公开他人的原始日志。实战案例来自匿名记录，内置演示是另一组模拟战斗。</p></details>
+        <details><summary>边打边看，怎么跟上最新一把？</summary><p>点「实时跟读」选择游戏的 Logs 目录。游戏另建日志时，程序会跟到最新文件。翻看旧战斗只会停住画面，后台继续读日志。点「跟读有更新」，选「回到最新战斗并自动跟读」即可跳回。按 F5 刷新也会保留跟读。</p></details>
+        <details><summary>怎么把复盘结果发给队友？</summary><p>选「首领战」，在团队排名点「整晚复盘」，选队员保存匿名成绩单。单场可在「复盘要点」导出匿名报告或保存团长复盘图。分享前请先征得相关玩家许可，检查图片、文件名和文字，不要公开他人的原始日志。实战案例来自匿名记录，内置演示是另一组模拟战斗。</p></details>
       </div>
     </section>
   </main>
@@ -194,6 +195,8 @@
     <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
     <h2 id="updates-title">更新日志</h2>
     <section id="releases">
+      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.30">v0.20.30　战斗范围、整晚复盘与实时跟读 <svg><use href="#link"/></svg></a></h3>
+      <p>先选首领战、全部击杀或具体场次。团队排名可以对照击杀成绩，整晚复盘可以保存匿名个人成绩单。翻看旧战斗、按 F5 刷新时，日志仍会继续跟读。</p>
       <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.21">v0.20.21　有效输出与 DPS 核对 <svg><use href="#link"/></svg></a></h3>
       <p>首领榜可分开看本体和关键转火伤害。悬停队员行可核对计时、宠物贡献和排除量。复盘荒野之灵时，可从致命引爆查到本波排行和阵亡详情。</p>
       <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.20">v0.20.20　更新重试与断点续传 <svg><use href="#link"/></svg></a></h3>

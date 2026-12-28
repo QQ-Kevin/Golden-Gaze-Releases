@@ -3,14 +3,6 @@
 (() => {
   'use strict';
   const cues = {
-    'boss-all': [
-      ['首领战  ·  选择范围', '全部 19 场，含 10 场灭团', [0,235,130], [27,254,48,16]],
-      ['全部首领  ·  83 分 13 秒', '团队 DPS  6,466.6', [134,71,280], [291,73,99,17]]
-    ],
-    'boss-kills': [
-      ['首领战  ·  切换范围', '仅击杀 9 场，排除灭团', [0,235,130], [76,254,46,16]],
-      ['仅击杀  ·  42 分 46 秒', '团队 DPS  6,906.4', [134,71,280], [291,73,99,17]]
-    ],
     breaths: [
       ['首领机制  ·  第 2 轮', '先定位 04:14.916 的吐息', [133,195,218], [137,197,101,17]],
       ['首领机制  ·  同期减员', '3 次致命命中来自火球术', [175,173,166], [183,219,139,12]]
@@ -59,7 +51,63 @@
   };
   const url = name => 'images/' + (name === 'deathreview' ? '' : 'raid/') + name + '.png';
 
+  // Same Hyjal roster in both captures. Each row contains an anonymous ID,
+  // class, class color and damage totals for all attempts and kills respectively.
+  const roster = [
+    ['08', '萨满',   '#68b4ff', 3261232, 1761100],
+    ['04', '萨满',   '#68b4ff', 2914407, 1519344],
+    ['14', '潜行者', '#fff468', 2767920, 1506016],
+    ['06', '猎人',   '#b8e581', 2491123, 1364119],
+    ['15', '战士',   '#ebbc8a', 2461428, 1270458],
+    ['12', '战士',   '#ebbc8a', 2356082, 1356207]
+  ];
+  const ranks = [
+    {name:'boss-all', title:'全部 19 场', ms:4993340, damage:32290051},
+    {name:'boss-kills', title:'仅击杀 9 场', ms:2566768, damage:17727111}
+  ].map((scope, i) => ({...scope, order: [...roster].sort((a,b) => b[3+i] - a[3+i])}));
+  const dps = (damage, scope) => damage * 1000 / scope.ms;
+  const formatDps = value => value.toLocaleString('en-US',
+    {minimumFractionDigits:1, maximumFractionDigits:1});
+
+  function drawRanks(stage, sort, previous) {
+    const board = document.createElement('span');
+    board.className = 'rank-board';
+    const heading = ranks.map((scope, index) =>
+      `<span data-sort="${index}" class="${scope === sort ? 'sorted' : ''}">${scope.title}</span>`).join('');
+    // Both columns use the same 0–700 DPS scale.
+    const rows = sort.order.map((player, i) => {
+      const [id, job, color] = player;
+      const cells = ranks.map((scope, j) => {
+        const pos = scope.order.indexOf(player) + 1;
+        const change = j ? ranks[0].order.indexOf(player) + 1 - pos : 0;
+        const arrow = change > 0 ? '<b class="up">↑</b>' : change < 0 ? '<b class="down">↓</b>' : '';
+        const value = dps(player[3+j], scope);
+        return `<span class="rank-score" style="--bar:${value / 7}%">
+          <span class="place-no">#${pos}${arrow}</span><strong>${formatDps(value)}</strong></span>`;
+      }).join('');
+      const offset = previous ? previous.order.indexOf(player) - i : 0;
+      return `<span class="rank-row${offset ? ' moving' : ''}" style="--shift:${offset*100}%">
+        <span class="rank-player" style="color:${color}">队员 ${id}<small>${job}</small></span>${cells}</span>`;
+    }).join('');
+    const totals = ranks.map(scope => `<span>${formatDps(dps(scope.damage, scope))}</span>`).join('');
+    board.innerHTML = `<span class="rank-title"><strong>个人 DPS</strong>海加尔峰<span>总伤害前 6 名</span></span>
+      <span class="rank-head"><span>队员 / 职业</span>${heading}</span>
+      ${rows}<span class="rank-team"><span>团队 DPS</span>${totals}</span>`;
+    stage.prepend(board);
+    stage.setAttribute('aria-label', '按' + sort.title + '排名，' + board.innerText.replace(/\s+/g,' ') + '，查看原图');
+  }
+
   function draw(stage, name, index) {
+    const shot = stage.querySelector('img');
+    const previous = ranks.find(scope => url(scope.name) === shot.getAttribute('src'));
+    if (shot.getAttribute('src') !== url(name)) shot.src = url(name);
+    const sort = ranks.find(scope => scope.name === name);
+    stage.querySelector('.rank-board')?.remove();
+    stage.classList.toggle('is-rank', !!sort);
+    if (sort) {
+      drawRanks(stage, sort, previous);
+      return;
+    }
     const [label, headline, [x,y,w], [l,t,a,b]] = cues[name][index];
     const position = (el, left, top, width, height) => {
       el.style.left = (left-x)*100/w + '%';
@@ -67,12 +115,10 @@
       el.style.width = width*100/w + '%';
       if (height) el.style.height = height*250/w + '%';
     };
-    const shot = stage.querySelector('img');
-    if (shot.getAttribute('src') !== url(name)) shot.src = url(name);
     position(shot, 0, 0, 700);
     position(stage.querySelector('.spot'), l, t, a, b);
     stage.querySelector('.cue').textContent = label;
     stage.querySelector('.finding').textContent = headline;
   }
-  window.GazeTour = {count: name => cues[name].length, draw, url};
+  window.GazeTour = {count: name => cues[name]?.length ?? 1, draw, url};
 })();
