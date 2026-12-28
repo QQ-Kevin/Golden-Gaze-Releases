@@ -8,115 +8,25 @@
 
 <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="images/golden-gaze-hero.png">
-    <img width="100%" src="images/motion/hero.webp" alt="火眼金睛 · 魔兽世界国服无限服战斗复盘，点击横幅进入官网">
+    <source media="(max-width: 570px)" srcset="images/recap-mobile.png">
+    <img width="100%" src="images/recap.png" alt="打开官网实战轮播。海加尔峰 19 场首领战，队员 12 从第六名升到仅击杀 9 场的第五名">
   </picture>
 </a>
 
-[**v0.20.30 · 快速上手**](#第一次使用)　并排看**全部首领战**和**仅击杀**的个人 DPS 与排名。翻看上一把时，后台继续跟读新战斗。
+[**▶ 看六个实战案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[第一次使用](#第一次使用)　·　[匿名实战图册](raid.md)
 
-**没有日志？先在官网试一道实战题**，答完就能看匿名截图和解析。
+## 从整晚排名查到倒地前 10 秒
 
-[首领榜](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-ranks) · [减员](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-death) · [转火](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-thorns) · [防护](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-guard) · [走位](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-replay) · [手法](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-practice)
+打开日志先选 **首领战**，在同一行查看全部尝试和击杀场次的排名、DPS。按 **Ctrl+G** 切到 **全部击杀**，再点队员看技能占比和命中率。翻看旧战斗时，后台仍能跟读新记录。
 
-## 实战案例
-
-### 海山 · 只看击杀，谁的名次变了？
-
-<a href="images/raid/boss-all.png">
-  <picture>
-    <source media="(max-width: 520px) and (prefers-reduced-motion: reduce)" srcset="images/motion/boss-ranks-mobile-still.png">
-    <source media="(max-width: 520px)" srcset="images/motion/boss-ranks-mobile.webp">
-    <source media="(prefers-reduced-motion: reduce)" srcset="images/motion/boss-ranks-still.png">
-    <img width="100%" src="images/motion/boss-ranks.webp" alt="海加尔峰个人 DPS 前六名对照。队员 08 两榜第一，队员 12 从全部 19 场的第六名升到仅击杀 9 场的第五名。">
-  </picture>
-</a>
-
-**队员 08 两榜都是第一**，个人 DPS 分别为 **653.1** 和 **686.1**。只看击杀时，队员 12 以 **528.4 DPS** 超过队员 15，从第 6 名升到第 5 名。
-
-打开日志后先选 **首领战**，伤害榜同一行就能看队员的总排名、DPS 和击杀表现。点左上角 **战斗范围** 切到 **全部击杀**，点队员看击杀场次的技能构成，再去死亡分析或召唤转火逐场复盘。两种范围都按玩家本体对敌总伤害排名，包含首领战中的召唤物，排除场外小怪。
-
-[全部 19 场原图](images/raid/boss-all.png)　·　[仅击杀 9 场原图](images/raid/boss-kills.png)　·　[统计方法](guide.md#对比与汇总)
-
-### 海山 · 谁先打到荆棘，谁打得最多？
-
-缚梦者尼苏斯第 5 把出了 **6 波、30 根荆棘**。选中第一波，能看到 13 名队员合计打了 **63,597** 点伤害。
-
-- **最早命中**　队员 20 的闪电之盾在荆棘出现后 **0.034 秒**命中。
-- **前 5 秒伤害最高**　队员 11 打了 **6,308** 点。
-- **整波伤害最高**　队员 14 打了 **10,653** 点。
-
-<a href="images/raid/thorns-wave.png">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="images/raid/thorns-wave.png">
-    <img width="100%" src="images/motion/thorns.webp" alt="第 1 波 13 人出手，队员 11 前 5 秒伤害最高，队员 14 全波伤害最高">
-  </picture>
-</a>
-
-[看每波贡献](guide.md#召唤转火)　·　[对比灭团和击杀](raid.md#海山转火)
-
-### 黑龙 · 吐息期间倒了 3 人，致命一击是什么？
-
-第二轮吐息期间，3 人都死于**火球术**。队员 17 在 **3.113 秒**内连吃两发火球，中间只靠急救回了 **313** 点生命。
-
-先看第一轮吐息前 **03:58.800** 的站位，再看第二轮机制和队员 17 的承伤记录。
-
-<a href="images/raid/replay.png">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="images/raid/replay.png">
-    <img width="100%" src="images/motion/dragon.webp" alt="回看黑龙吐息前的站位、机制与两次火球术之间的急救">
-  </picture>
-</a>
-
-[回放队形](guide.md#走位回放)　·　[看两发火球之间的治疗](raid.md#黑龙减员)
-
-**总伤害第一，关键目标也打得最多吗？** 在「本场排名」打开[有效输出](guide.md#有效输出)，把首领本体、关键转火和其他目标分开看。有效伤害只累加前两类，并扣掉过量。可以按分工调整目标分类、选择是否计入宠物，也能切到「全部首领」或「只看击杀」看整晚排名。
-
-## 光环覆盖
-
-**坦克挨打时，谁给了灵感或先祖坚韧？** 在「坦克防护」选「灵感 / 先祖任一」，鼠标停在坦克名字上，就能看每位施加者覆盖了多久、赶上了几次近战命中。
-
-<a href="images/raid/aura-providers.png">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="images/raid/aura-providers.png">
-    <img width="100%" src="images/motion/protection.webp" alt="从接怪覆盖切到近战命中，再查看先祖坚韧和灵感的施加者">
-  </picture>
-</a>
-
-这场黑龙战里，按接怪时间算，增益覆盖了 **44.2%**。按实际挨打的次数算，**70 刀里有 31 刀**带着增益。点开最长的 **24.072 秒**空档，还能查那段时间挨了哪几刀、谁先抬了血线。
-
-[看悬停操作](images/raid/tank-hover.gif)　·　[看 4 名施加者明细](images/raid/aura-providers.png)　·　[按施加者查其他光环](guide.md#按施加者查看光环)　·　[查换坦和嘲讽](guide.md#换坦衔接)　·　[查低血量后的第一口治疗](guide.md#治疗衔接)
-
-## 个人手法
-
-### 55 只雏龙，合起来打了多少伤害？
-
-全团对雏龙打了 **1,241,949** 点伤害。DPS 按日志里雏龙在场的约 **354.7 秒**计算，多只同时在场的时间只算一次。点选队员，还能在技能占比旁查命中率和未命中原因。
-
-<a href="images/raid/whelps.png">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="images/raid/whelps.png">
-    <img width="100%" src="images/motion/targets.webp" alt="合并 55 只雏龙，查看团队伤害和按在场时间计算的 DPS">
-  </picture>
-</a>
-
-[核对 DPS 用时](guide.md#分身在场时间怎么算)　·　[查看命中率](guide.md#命中率)
-
-### 潜行者的切割断了，当时有机会补吗？
-
-- **空档 74.9 秒**　队员 12 先后打过黑龙和雏龙，先核对这段时间的转火分工。
-- **空档 15.9 秒**　同一名队员用了两次刺骨，可以回看当时的连击点和能量，判断哪次适合补切割。
-
-<a href="images/raid/context.png">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="images/raid/context.png">
-    <img width="100%" src="images/motion/rotation.webp" alt="先核对 74.9 秒空档的转火，再看 15.9 秒空档的两次刺骨">
-  </picture>
-</a>
-
-[查看提升建议](guide.md#提升建议)　·　[对照施法时间轴](guide.md#施法时间轴)
-
-[16 张匿名实战截图](raid.md)　·　[海加尔峰实战海报](images/raid/hyjal-banner.png)　·　[奥妮克希亚实战海报](images/raid/onyxia-poster.png)
+| 选择实战案例 | 从匿名记录里能看到什么 |
+| --- | --- |
+| [首领 DPS](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-ranks) | 海加尔峰打了 19 场。只看 9 场击杀时，队员 12 从第 6 名升到第 5 名。[对比两张榜单](guide.md#对比与汇总) |
+| [召唤转火](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-thorns) | 尼苏斯第一波荆棘有 13 人出手。前 5 秒队员 11 打了 6,308 点，整波则是队员 14 最高。[查看逐波贡献](guide.md#召唤转火) |
+| [死亡分析](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-death) | 黑龙第二轮吐息期间，3 人的致命一击都来自火球术。队员 17 两次中招只隔了 3.113 秒。[回看治疗记录](raid.md#黑龙减员) |
+| [坦克防护](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-guard) | 70 次近战命中里，31 次有灵感或先祖类增益。悬停在坦克名字上可核对每位施加者的覆盖率。[施加者明细](images/raid/aura-providers.png) |
+| [走位回放](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-replay) | 定位到 03:58.800，按职业颜色看第一轮吐息前的队形，再对照施法时间轴。[回放操作](guide.md#走位回放) |
+| [个人提升](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-practice) | 潜行者的切割中断了 15.9 秒，期间用了两次刺骨。另一次中断长达 74.9 秒，先核对当时的转火分工。[查看提升建议](guide.md#提升建议) |
 
 ## 团长复盘
 

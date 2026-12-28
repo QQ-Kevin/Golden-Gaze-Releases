@@ -79,90 +79,152 @@
     parent.replaceChildren(...group);
     return group;
   }
-  const tour = window.GazeTour;
-  const stage = byId('preview');
+  const topics = Array.from(document.querySelectorAll('[data-case]'));
+  const slides = window.GazeSlides;
+  const stage = byId('preview'), shot = byId('shot'), play = byId('play');
+  const progress = document.createElement('em');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const controls = document.querySelector('.playback');
-  let steps = [], current = 0, paused = motion.matches, onScreen = false, timerId;
-  const play = byId('play');
+  const duration = 6500;
+  let current = 0, paused = motion.matches, visible = false, timer, animation;
+  const currentKey = () => topics[current].dataset.case;
+  const original = file => 'images/raid/' + file + '.png';
+
+  // Do not advance while someone is reading a dialog, away from the tab, or waiting for an image.
   function schedule() {
-    clearTimeout(timerId);
-    const running = onScreen && !paused && !document.hidden && !document.querySelector('dialog[open]');
-    stage.classList.toggle('playing', running);
-    play.textContent = paused ? '播放' : '暂停';
-    if (running) timerId = setTimeout(() => showStep(current + 1), 4300);
+    clearTimeout(timer);
+    animation?.cancel();
+    const active = visible && !paused && !document.hidden && !document.querySelector('dialog[open]')
+      && !stage.matches('.pending:not(.failed)');
+    byId('case-content').setAttribute('aria-live', paused ? 'polite' : 'off');
+    play.title = paused ? '继续轮播' : '暂停轮播';
+    play.setAttribute('aria-label', play.title);
+    byId('play-icon').setAttribute('d', paused ? 'M5 3v14l11-7z' : 'M7 4v12M13 4v12');
+    if (!active) return;
+    if (!motion.matches) animation = progress.animate([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], duration);
+    timer = setTimeout(() => show(current + 1), duration);
   }
-  function showStep(n) {
-    current = (n + steps.length) % steps.length;
-    const { name, index, button, description } = steps[current];
-    for (const b of byId('views').children) b.setAttribute('aria-pressed', String(button === b));
-    byId('full-shot').href = stage.href = tour.url(name);
-    stage.setAttribute('aria-label', description + '，查看原图');
-    byId('shot').alt = description;
-    tour.draw(stage, name, index);
-    stage.dataset.step = (current + 1) + ' / ' + steps.length;
-    // Restart the pointer cue even when two steps share the same capture.
-    stage.getAnimations({subtree:true}).forEach(a => a.currentTime = 0);
+  function positionShot() {
+    const {view:[x,y,w], mark:[a,b,c,d]} = slides[currentKey()];
+    const px = n => (stage.clientWidth / w * n) + 'px';
+    Object.assign(shot.style, {width:px(700), left:px(-x), top:px(-y)});
+    Object.assign(byId('focus-box').style, {left:px(a-x), top:px(b-y), width:px(c), height:px(d)});
+  }
+  function loadComplete() {
+    if (!shot.complete) return;
+    stage.classList.remove('pending', 'failed');
+    if (!shot.naturalWidth) stage.classList.add('pending', 'failed');
     schedule();
   }
-  function seek(n) { paused = true; showStep(n) }
-  byId('prev').onclick = () => seek(current-1);
-  byId('next').onclick = () => seek(current+1);
+  shot.onload = shot.onerror = loadComplete;
+  new ResizeObserver(positionShot).observe(stage);
+  function show(n) {
+    current = (n + topics.length) % topics.length;
+    const key = currentKey(), item = slides[key];
+    topics.forEach((button,i) => button.setAttribute('aria-pressed', String(i === current)));
+    topics[current].append(progress);
+    byId('number').textContent = String(current+1).padStart(2,'0') + ' / ' + String(topics.length).padStart(2,'0');
+    byId('area').textContent = item.area;
+    byId('headline').textContent = item.title;
+    // Formatting is part of the bundled slides, never copied from the URL or the release feed.
+    byId('stat').innerHTML = item.stat;
+    byId('detail').textContent = item.detail;
+    byId('frame').textContent = item.caption;
+    byId('case-link').href = guide + cases[key].section;
+    stage.classList.toggle('map', !item.rows.length);
+    stage.classList.remove('failed');
+    stage.classList.add('pending');
+    stage.querySelector('.excerpt').replaceChildren(...item.rows.map((line,index) => {
+      const row = document.createElement('span');
+      row.className = index === item.focus ? 'tr key' : 'tr';
+      for (const value of line.split('|')) {
+        const cell = document.createElement('span');
+        cell.textContent = value;
+        row.append(cell);
+      }
+      return row;
+    }));
+    byId('full-shot').href = stage.href = original(item.file);
+    shot.alt = item.caption;
+    stage.setAttribute('aria-label', item.caption + '，放大实战截图');
+    shot.src = stage.href;
+    positionShot();
+    if (!motion.matches) {
+      document.querySelectorAll('.stage .copy, .stage .preview').forEach(el =>
+        el.animate([{opacity:0.45}, {opacity:1}], {duration:260, easing:'ease-out'}));
+    }
+    if (shot.complete) loadComplete();
+    else schedule();
+  }
+  function choose(index) {
+    paused = true;
+    show(index);
+  }
+  topics.forEach((button,i) => button.onclick = () => choose(i));
+  byId('prev').onclick = () => choose(current-1);
+  byId('next').onclick = () => choose(current+1);
   play.onclick = () => { paused = !paused; schedule() };
-  controls.hidden = false;
-  motion.onchange = () => { paused = motion.matches; schedule() };
+  byId('cases').addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    choose(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    topics[current].focus({preventScroll:true});
+  });
+  byId('cases').addEventListener('focusin', event => {
+    if (event.target !== play && event.target.matches(':focus-visible')) { paused = true; schedule() }
+  });
+  let start, suppressClick = false;
+  stage.addEventListener('touchstart', e => {
+    suppressClick = false;
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if (!start || e.touches.length) return;
+    const delta = start.clientX - e.changedTouches[0].clientX;
+    if (Math.abs(delta) < 44 || Math.abs(delta) < Math.abs(start.clientY-e.changedTouches[0].clientY)) return;
+    suppressClick = true;
+    choose(current + Math.sign(delta));
+    setTimeout(() => { suppressClick = false }, 400);
+  }, {passive:true});
+  motion.onchange = () => { if (motion.matches) paused = true; schedule() };
   document.addEventListener('visibilitychange', schedule);
-  stage.onfocus = () => { if (stage.matches(':focus-visible')) { paused = true; schedule() } };
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.addEventListener('close', schedule);
     dialog.addEventListener('beforetoggle', () => queueMicrotask(schedule));
   });
-  new IntersectionObserver(entries => {
-    onScreen = entries[0].isIntersecting;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
     schedule();
   }).observe(stage);
-  function setTour(images) {
-    const views = buttons(byId('views'), images.map(image => image[1]), i =>
-      seek(steps.findIndex(s => s.button === views[i])));
-    steps = images.flatMap(([name,,description], i) =>
-      Array.from({length:tour.count(name)}, (_,index) => ({name,index,button:views[i],description})));
-    showStep(0);
-  }
-  const topics = document.querySelectorAll('[data-case]');
-  function selectCase(topic) {
-    const item = cases[topic.dataset.case];
-    topics.forEach(button => button.setAttribute('aria-pressed', String(button === topic)));
+
+  // Keep the original quizzes and both pieces of evidence available on demand.
+  function quiz() {
+    const item = cases[currentKey()];
     byId('encounter').textContent = item.name;
     byId('question').textContent = item.question;
-    byId('case-link').href = guide + item.section;
     byId('result').hidden = true;
-    setTour(item.images);
     buttons(byId('answers'), item.choices, (i, answers) => {
       answers[item.answer].classList.add('correct');
       byId('verdict').textContent = (i === item.answer ? '答对了！' : '答案是' + item.choices[item.answer] + '。') + item.fact;
       byId('explanation').textContent = item.detail;
       byId('result').hidden = false;
-      if (item === cases.death) showStep(tour.count('breaths'));
-      if (item === cases.ranks) showStep(steps.length - 1);
     });
+    byId('evidence').replaceChildren(...item.images.map(([file, label, description]) => {
+      const a = document.createElement('a');
+      a.href = original(file);
+      a.textContent = label + ' ↗';
+      a.onclick = e => openImage(e, a, description);
+      return a;
+    }));
   }
-  topics.forEach(topic => {
-    topic.onclick = () => {
-      selectCase(topic);
-      if (stage.getBoundingClientRect().bottom > window.innerHeight) byId('cases').scrollIntoView();
-    };
-  });
+  byId('another').onclick = () => { choose(current+1); quiz(); byId('answers').firstChild.focus() };
   function linkedCase() {
-    const linked = Array.from(topics).find(t => location.hash === '#case-' + t.dataset.case);
-    if (!linked) return false;
-    selectCase(linked);
+    const match = location.hash.match(/^#(case|quiz)-([a-z]+)$/);
+    const index = match ? topics.findIndex(t => t.dataset.case === match[2]) : -1;
+    if (index < 0) return;
+    choose(index);
     byId('cases').scrollIntoView({behavior:'instant'});
-    return true;
+    if (match[1] === 'quiz') byId('quiz').click();
   }
-  document.querySelector('.secondary').onclick = () => selectCase(topics[0]);
-  if (!linkedCase()) selectCase(topics[0]);
-  window.addEventListener('hashchange', linkedCase);
-
   const nav = byId('nav'), formats = byId('formats');
   function toggle(panel, trigger, show) {
     if (panel === nav) nav.classList.toggle('open', show);
@@ -207,7 +269,9 @@
     link.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
+      if (link.dataset.dialog === 'challenge') { paused = true; quiz() }
       byId(link.dataset.dialog).showModal();
+      schedule();
     };
   });
   const gallery = byId('gallery'), scale = byId('scale'), large = byId('large');
@@ -216,43 +280,32 @@
     scale.textContent = original ? '适应屏幕' : '原图大小';
     scale.setAttribute('aria-pressed', String(original));
   }
-  const demoMovie = 'images/motion/demo.webp';
-  const showingDemo = () => large.getAttribute('src') === demoMovie;
-  scale.onclick = () => {
-    if (showingDemo()) {
-      large.src = byId('demo').href;
-      resizeImage(false);
-      return;
-    }
-    resizeImage(!gallery.classList.contains('original'));
-  };
+  scale.onclick = () => resizeImage(!gallery.classList.contains('original'));
   large.onclick = e => {
-    if (showingDemo()) { scale.click(); return }
     const x = e.offsetX / large.clientWidth, y = e.offsetY / large.clientHeight;
     scale.click();
     const view = large.parentElement;
     view.scrollLeft = x * large.clientWidth - view.clientWidth / 2;
     view.scrollTop = y * large.clientHeight - view.clientHeight / 2;
   };
-  for (const link of [byId('demo'), stage, byId('full-shot')]) {
-    link.onclick = e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      const order = e.target.closest('[data-sort]');
-      if (link === stage && order) {
-        byId('views').children[order.dataset.sort].click();
-        return;
-      }
-      large.alt = byId('caption').textContent = link.id !== 'demo' ? byId('shot').alt : '演示数据 · 青岚阵亡前 10 秒';
-      large.src = link.id === 'demo' && !motion.matches ? demoMovie : link.href;
-      resizeImage(false);
-      if (showingDemo()) scale.textContent = '查看原图';
-      gallery.showModal();
-      schedule();
-    };
+  function openImage(event, link, description) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (suppressClick && link === stage) return;
+    paused = true;
+    large.alt = byId('caption').textContent = description;
+    large.src = link.href;
+    resizeImage(false);
+    gallery.showModal();
+    schedule();
   }
+  for (const link of [byId('demo'), stage, byId('full-shot')]) {
+    link.onclick = e => openImage(e, link, link.id === 'demo' ? '演示数据 · 青岚阵亡前 10 秒' : shot.alt);
+  }
+  show(0);
+  linkedCase();
+  window.addEventListener('hashchange', linkedCase);
 
-  large.addEventListener('error', () => { if (showingDemo()) scale.click() });
   const site = location.protocol === 'https:' ? location.href.split(/[?#]/)[0] : repo;
   const copy = {
     command: ['/combatlog', '已复制 /combatlog'],
@@ -260,12 +313,12 @@
     share: ['「火眼金睛」可以复盘魔兽世界国服无限服的战斗，回看倒地前 10 秒，逐波查转火，对比全部首领战和仅击杀的 DPS。日志在本机分析，没日志也能用内置演示试一次。' + site, '分享文案已复制']
   };
   function challenge() {
-    const key = document.querySelector('[data-case][aria-pressed=true]').dataset.case;
+    const key = currentKey();
     const item = cases[key];
-    const link = site === repo ? repo : site + '#case-' + key;
+    const link = site === repo ? repo : site + '#quiz-' + key;
     return [item.name + '｜' + item.question + '\n' + item.choices.join(' / ') + '\n火眼金睛 · 无限服实战复盘 ' + link, '题目已复制，粘贴到团群就能分享'];
   }
-  let timer;
+  let toastTimer;
   document.querySelectorAll('[data-copy]').forEach(button => {
     button.onclick = async () => {
       const [text, tip] = button.dataset.copy === 'challenge' ? challenge() : copy[button.dataset.copy];
@@ -282,8 +335,8 @@
       status.textContent = tip;
       if (status.showPopover) {
         status.showPopover();
-        clearTimeout(timer);
-        timer = setTimeout(() => status.hidePopover(), 2400);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => status.hidePopover(), 2400);
       } else {
         button.textContent = tip;
       }

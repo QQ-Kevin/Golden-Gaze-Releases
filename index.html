@@ -10,11 +10,11 @@
   <meta property="og:description" content="对比全部首领和仅击杀的个人 DPS 与排名，逐波查转火。免费下载 Windows 版，战斗日志无需上传。">
   <meta property="og:image" content="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/golden-gaze-hero.png">
   <link rel="icon" href="site/monkey.svg" type="image/svg+xml">
-  <link rel="preload" href="images/golden-gaze-hero.png" as="image">
-  <link rel="stylesheet" href="site/style.css?v=home-dps-2">
-  <script src="site/usage.js?v=home-dps-2" defer></script>
-  <script src="site/tours.js?v=home-dps-2" defer></script>
-  <script src="site/site.js?v=home-dps-2" defer></script>
+  <link rel="preload" href="images/raid/boss-kills.png" as="image">
+  <link rel="stylesheet" href="site/style.css?v=showcase-1">
+  <script src="site/usage.js?v=showcase-1" defer></script>
+  <script src="site/tours.js?v=showcase-1" defer></script>
+  <script src="site/site.js?v=showcase-1" defer></script>
 </head>
 <body id="home">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,108 +41,82 @@
     <div class="wrap bar">
       <a class="brand" href="#home"><img src="site/monkey.svg" width="45" height="45" alt="">火眼金睛</a>
       <nav id="nav" aria-label="主导航">
-        <a href="#home" aria-current="location">首页</a>
-        <a href="#cases">实战复盘</a>
+        <a href="#home" aria-current="location">实战复盘</a>
         <a href="#start">使用指南</a>
         <a href="#faq">常见问题</a>
         <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases" data-dialog="updates">更新日志</a>
       </nav>
       <div class="tools">
         <a class="github" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases" aria-label="GitHub 项目主页"><svg><use href="#github"/></svg><span>GitHub</span></a>
-        <a class="support" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues" data-dialog="support"><svg><use href="#heart"/></svg>支持项目</a>
+        <div class="download">
+          <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/GoldenGaze-v0.20.30-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
+          <button class="main-button phone" data-copy="download"><svg><use href="#copy"/></svg>复制下载链接</button>
+          <button id="options" aria-label="选择下载版本" aria-expanded="false" aria-controls="formats"><svg><use href="#angle"/></svg></button>
+          <div class="flyout" id="formats" hidden>
+            <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
+            <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/GoldenGaze-v0.20.30-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
+            <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
+          </div>
+        </div>
         <button id="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg><use href="#menu"/></svg></button>
       </div>
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="title">
-      <div class="art" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="hero-copy">
-          <p class="eyebrow">魔兽世界 · 国服无限服战斗复盘</p>
-          <h1 id="title">火眼金睛</h1>
-          <p class="headline">从整晚的输出榜，查到倒地前 10 秒</p>
-          <p class="summary">首领战 DPS 榜，并排对比<strong>全部尝试</strong>和<strong>仅击杀</strong>。<br>点开队员，查技能命中率、转火伤害和施法空档。</p>
-          <div class="actions">
-            <div class="download">
-              <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/GoldenGaze-v0.20.30-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
-              <button class="main-button phone" data-copy="download"><svg><use href="#copy"/></svg>复制下载地址</button>
-              <button id="options" aria-label="选择下载版本" aria-expanded="false" aria-controls="formats"><svg><use href="#angle"/></svg></button>
-              <div class="flyout" id="formats" hidden>
-                <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
-                <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/GoldenGaze-v0.20.30-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
-                <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.30/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
-              </div>
-            </div>
-            <a class="secondary" href="#cases">看 DPS 榜<svg><use href="#arrow"/></svg></a>
-          </div>
-          <div class="build-info">
+    <section class="wrap showcase" id="cases" aria-label="实战复盘" aria-roledescription="轮播">
+      <div class="intro">
+        <div>
+          <p class="kicker">《魔兽世界》国服无限服　·　战斗复盘</p>
+          <h1>从整晚的排名，查到倒地前 10 秒</h1>
+        </div>
+        <div class="build-info">
             <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.30</a>
             <span>Windows x64</span><span>日志在本机分析</span>
-          </div>
         </div>
       </div>
-    </section>
-    <section id="cases" class="wrap section">
-      <div class="section-heading">
-        <h2>实战复盘</h2>
-        <span class="case-source">海加尔峰与奥妮克希亚的匿名记录</span>
-        <a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/raid.md">完整实战图册 <svg><use href="#link"/></svg></a>
-      </div>
-      <div class="categories" aria-label="复盘主题" role="group">
-        <button aria-pressed="true" data-case="ranks" aria-controls="case-content">
-          <span><svg aria-hidden="true"><use href="#podium"/></svg>首领 DPS</span>
-          <small><span class="qualifier">全部 </span>19 场 · 9 次击杀</small>
-        </button>
-        <button aria-pressed="false" data-case="death" aria-controls="case-content">
-          <span><svg aria-hidden="true"><use href="#skull"/></svg>死亡分析</span>
-          <small>3.113 秒两发火球</small>
-        </button>
-        <button aria-pressed="false" data-case="thorns" aria-controls="case-content">
-          <span><svg aria-hidden="true"><use href="#target"/></svg>召唤转火</span>
-          <small>6 波荆棘谁先打？</small>
-        </button>
-        <button aria-pressed="false" data-case="guard" aria-controls="case-content">
-          <span><svg aria-hidden="true"><use href="#shield"/></svg>坦克防护</span>
-          <small>灵感是谁给的？</small>
-        </button>
-        <button aria-pressed="false" data-case="replay" aria-controls="case-content">
-          <span><svg aria-hidden="true"><use href="#route"/></svg>走位回放</span>
-          <small>吐息前队伍站位</small>
-        </button>
-        <button aria-pressed="false" data-case="practice" aria-controls="case-content">
-          <span><svg aria-hidden="true"><use href="#chart"/></svg>个人提升</span>
-          <small>切割断了 74.9 秒</small>
-        </button>
-      </div>
-      <div class="showcase" id="case-content">
-        <div class="question" aria-live="polite">
-          <p class="place" id="encounter">海加尔峰 · 首领战 DPS</p>
-          <h3 id="question">只看击杀，谁升到了第 5 名？</h3>
-          <div id="answers" role="group" aria-labelledby="question"></div>
-          <noscript>队员 12 从全部 19 场的第 6 名（471.8 DPS）升到仅击杀 9 场的第 5 名（528.4 DPS）。<a href="images/raid/boss-kills.png">查看击杀原图</a><style>.categories,#options,[data-copy],#nav-toggle{display:none}</style></noscript>
-          <div id="result" hidden><strong id="verdict"></strong><p id="explanation"></p></div>
-          <div class="case-actions">
-            <a id="case-link" class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#对比与汇总">查看操作步骤 <svg><use href="#arrow"/></svg></a>
-            <button class="more" data-copy="challenge"><svg><use href="#copy"/></svg>发给队友猜</button>
+      <div class="viewer">
+        <div class="stage" id="case-content" aria-live="off" aria-atomic="true">
+          <div class="copy">
+            <div class="eyebrow"><span id="number">01 / 06</span><span id="area">海加尔峰 · 19 场首领战</span></div>
+            <h2 id="headline">只看击杀，谁进了前五？</h2>
+            <div class="stat" id="stat"><span>471.8</span> <i>→</i> 528.4 <small>DPS</small></div>
+            <p id="detail">队员 12 在全部首领战排第 6。只看 9 场击杀，他超过了同为战士的队员 15，升到第 5。</p>
           </div>
-        </div>
-        <figure>
-          <a href="images/raid/boss-all.png" class="screen" id="preview" aria-label="查看完整首领战排名">
-            <span class="cue"></span><strong class="finding"></strong>
-            <span class="lens"><img id="shot" src="images/motion/boss-ranks-still.png" alt="海加尔峰两张首领榜的前六名和个人 DPS"><span class="spot"></span></span>
-            <span class="clockbar"></span>
-          </a>
-          <figcaption>
-            <div id="views" role="group" aria-label="查看不同截图"></div>
-            <div class="playback" hidden>
-              <button id="prev" aria-label="上一步">‹</button>
-              <button id="play">暂停</button>
-              <button id="next" aria-label="下一步">›</button>
+          <div class="preview">
+            <div class="credits">
+              <b id="frame">仅击杀 · 9 场伤害榜</b>
+              <a id="full-shot" href="images/raid/boss-kills.png">查看原图 ↗</a>
             </div>
-            <a class="original-link" href="images/raid/boss-all.png" id="full-shot"><svg><use href="#zoom"/></svg>原图</a>
-          </figcaption>
-        </figure>
+            <a class="shot" id="preview" href="images/raid/boss-kills.png" aria-label="放大实战截图">
+              <img id="shot" src="images/raid/boss-kills.png" alt="海加尔峰仅击杀 9 场的伤害排名">
+              <span id="focus-box" aria-hidden="true"></span>
+              <span class="excerpt"></span>
+            </a>
+          </div>
+        </div>
+        <div class="controls">
+          <div id="pages" role="group" aria-label="选择主题并暂停">
+            <button data-case="ranks" aria-pressed="true" aria-controls="case-content">首领 DPS</button>
+            <button data-case="thorns" aria-pressed="false" aria-controls="case-content">召唤转火</button>
+            <button data-case="death" aria-pressed="false" aria-controls="case-content">死亡分析</button>
+            <button data-case="guard" aria-pressed="false" aria-controls="case-content">坦克防护</button>
+            <button data-case="replay" aria-pressed="false" aria-controls="case-content">走位回放</button>
+            <button data-case="practice" aria-pressed="false" aria-controls="case-content">个人提升</button>
+          </div>
+          <div class="btns">
+            <button id="prev" aria-label="上一例"><svg viewBox="0 0 20 20"><path d="m13 4-6 6 6 6"/></svg></button>
+            <button id="play" aria-label="暂停轮播"><svg viewBox="0 0 20 20"><path id="play-icon" d="M7 4v12M13 4v12" stroke-width="3"/></svg></button>
+            <button id="next" aria-label="下一例"><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <span>海加尔峰与奥妮克希亚的匿名实战记录<span class="hint">　·　点选主题后暂停，按播放键继续。</span></span>
+        <div>
+          <button id="quiz" data-dialog="challenge">实战答题</button>
+          <a id="case-link" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#对比与汇总">操作步骤 ↗</a>
+          <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/raid.md">完整实战图册 ↗</a>
+        </div>
       </div>
     </section>
     <section class="guide section" id="start">
@@ -173,7 +147,7 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="#home"><img src="site/monkey.svg" width="36" height="36" alt="">火眼金睛</a>
-      <div><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">下载最新版</a><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">问题反馈</a><button data-copy="share">分享给队友 <svg><use href="#copy"/></svg></button><button id="stats-options" hidden>统计偏好</button></div>
+      <div><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">下载最新版</a><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">问题反馈</a><button data-dialog="support">支持项目</button><button data-copy="share">分享给队友 <svg><use href="#copy"/></svg></button><button id="stats-options" hidden>统计偏好</button></div>
       <p>Golden Gaze · 玩家独立开发的免费复盘工具，与暴雪娱乐及游戏运营方无隶属关系。</p>
     </div>
   </footer>
@@ -225,6 +199,20 @@
     <h3>一起改进复盘体验</h3>
     <p>遇到问题，请在 GitHub 留下版本号、操作步骤和看到的现象。请勿上传原始日志、角色名或个人信息。</p>
     <a class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">反馈问题或建议 <svg><use href="#link"/></svg></a>
+  </dialog>
+  <dialog id="challenge" aria-labelledby="question">
+    <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <div class="question">
+    <p class="place" id="encounter">海加尔峰 · 首领战 DPS</p>
+    <h3 id="question">只看击杀，谁升到了第 5 名？</h3>
+    <div id="answers" role="group" aria-labelledby="question"></div>
+      <div id="result" aria-live="polite" hidden><strong id="verdict"></strong><p id="explanation"></p></div>
+      <div class="case-actions">
+        <button class="inline" data-copy="challenge"><svg><use href="#copy"/></svg>发给队友猜</button>
+        <button id="another" class="more">下一题 →</button>
+      </div>
+      <div id="evidence" class="case-actions"></div>
+    </div>
   </dialog>
   <dialog id="gallery" aria-labelledby="caption">
     <div class="viewer-head"><span id="caption"></span><button id="scale" aria-pressed="false">原图大小</button><button class="dismiss" aria-label="关闭图片"><svg><use href="#close"/></svg></button></div>

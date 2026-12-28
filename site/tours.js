@@ -1,124 +1,52 @@
-// Each cue points into an unmodified, anonymous app capture. Coordinates use a
-// 700-unit image width. The visible window is 5:2, independent of device DPI.
-(() => {
-  'use strict';
-  const cues = {
-    breaths: [
-      ['首领机制  ·  第 2 轮', '先定位 04:14.916 的吐息', [133,195,218], [137,197,101,17]],
-      ['首领机制  ·  同期减员', '3 次致命命中来自火球术', [175,173,166], [183,219,139,12]]
-    ],
-    'death-4': [
-      ['死亡分析  ·  队员 17', '两发火球只隔了 3.113 秒', [403,162,262], [437,225,134,18]],
-      ['死亡分析  ·  治疗衔接', '两次命中之间，急救回了 313', [422,169,219], [437,196,180,17]]
-    ],
-    'thorns-wave': [
-      ['召唤转火  ·  6 波荆棘', '第一波 13 人，合计 63,597', [131,146,252], [135,163,242,16]],
-      ['第一波  ·  前 5 秒伤害', '队员 11 领先，打了 6,308', [384,201,307], [399,232,283,17]],
-      ['第一波  ·  整波伤害', '队员 14 最高，打了 10,653', [385,201,204], [398,216,109,17]]
-    ],
-    pair: [
-      ['首领对比  ·  第 4 把灭团', '团队 DPS  7,038.4', [134,51,278], [137,73,193,20]],
-      ['首领对比  ·  第 5 把击杀', '团队 DPS  8,895.3', [415,51,281], [418,73,190,20]]
-    ],
-    guard: [
-      ['坦克防护  ·  灵感或先祖', '接怪时覆盖了 44.2%', [132,119,253], [330,121,49,32]],
-      ['坦克防护  ·  近战命中', '70 次命中，31 次有增益', [286,119,214], [377,121,61,32]]
-    ],
-    'aura-providers': [
-      ['施加者明细  ·  4 名队员', '队员 34 的先祖坚韧覆盖 19.2%', [9,40,549], [16,96,508,33]],
-      ['施加者明细  ·  接怪期间', '队员 07 的灵感覆盖 13.4%', [9,40,549], [16,159,509,33]]
-    ],
-    replay: [
-      ['走位回放  ·  第一轮吐息', '回到 03:58.800，看队伍站位', [183,185,284], [305,196,122,85]],
-      ['走位回放  ·  跟随视角', '按职业颜色找到队员 31', [296,220,161], [363,235,29,27]]
-    ],
-    casttracks: [
-      ['施法时间轴  ·  吐息前后', '对照 03:48 到 04:22 的施法', [483,24,211], [499,26,137,18]],
-      ['施法时间轴  ·  队员 31', '沿同一行核对施法和空档', [132,180,282], [136,221,274,20]]
-    ],
-    context: [
-      ['提升建议  ·  待核对', '切割断了 74.9 秒，先查转火', [239,229,246], [244,257,230,14]],
-      ['提升建议  ·  终结技选择', '另一次断了 15.9 秒，用了两次刺骨', [238,92,284], [244,121,268,15]]
-    ],
-    whelps: [
-      ['目标伤害  ·  合并同名目标', '55 只雏龙，一张榜看转火', [499,25,198], [585,28,107,20]],
-      ['雏龙伤害  ·  在场约 354.7 秒', '全团合计 1,241,949 点伤害', [132,170,283], [293,173,97,17]]
-    ],
-    deathreview: [
-      ['演示数据  ·  青岚', '先看护盾吸收的 380 点伤害', [416,148,229], [438,204,179,17]],
-      ['演示数据  ·  致命一击', '再看重殴造成的 2,311 点伤害', [416,176,229], [438,235,179,18]]
-    ]
-  };
-  const url = name => 'images/' + (name === 'deathreview' ? '' : 'raid/') + name + '.png';
-
-  // Same Hyjal roster in both captures. Each row contains an anonymous ID,
-  // class, class color and damage totals for all attempts and kills respectively.
-  const roster = [
-    ['08', '萨满',   '#68b4ff', 3261232, 1761100],
-    ['04', '萨满',   '#68b4ff', 2914407, 1519344],
-    ['14', '潜行者', '#fff468', 2767920, 1506016],
-    ['06', '猎人',   '#b8e581', 2491123, 1364119],
-    ['15', '战士',   '#ebbc8a', 2461428, 1270458],
-    ['12', '战士',   '#ebbc8a', 2356082, 1356207]
-  ];
-  const ranks = [
-    {name:'boss-all', title:'全部 19 场', ms:4993340, damage:32290051},
-    {name:'boss-kills', title:'仅击杀 9 场', ms:2566768, damage:17727111}
-  ].map((scope, i) => ({...scope, order: [...roster].sort((a,b) => b[3+i] - a[3+i])}));
-  const dps = (damage, scope) => damage * 1000 / scope.ms;
-  const formatDps = value => value.toLocaleString('en-US',
-    {minimumFractionDigits:1, maximumFractionDigits:1});
-
-  function drawRanks(stage, sort, previous) {
-    const board = document.createElement('span');
-    board.className = 'rank-board';
-    const heading = ranks.map((scope, index) =>
-      `<span data-sort="${index}" class="${scope === sort ? 'sorted' : ''}">${scope.title}</span>`).join('');
-    // Both columns use the same 0–700 DPS scale.
-    const rows = sort.order.map((player, i) => {
-      const [id, job, color] = player;
-      const cells = ranks.map((scope, j) => {
-        const pos = scope.order.indexOf(player) + 1;
-        const change = j ? ranks[0].order.indexOf(player) + 1 - pos : 0;
-        const arrow = change > 0 ? '<b class="up">↑</b>' : change < 0 ? '<b class="down">↓</b>' : '';
-        const value = dps(player[3+j], scope);
-        return `<span class="rank-score" style="--bar:${value / 7}%">
-          <span class="place-no">#${pos}${arrow}</span><strong>${formatDps(value)}</strong></span>`;
-      }).join('');
-      const offset = previous ? previous.order.indexOf(player) - i : 0;
-      return `<span class="rank-row${offset ? ' moving' : ''}" style="--shift:${offset*100}%">
-        <span class="rank-player" style="color:${color}">队员 ${id}<small>${job}</small></span>${cells}</span>`;
-    }).join('');
-    const totals = ranks.map(scope => `<span>${formatDps(dps(scope.damage, scope))}</span>`).join('');
-    board.innerHTML = `<span class="rank-title"><strong>个人 DPS</strong>海加尔峰<span>总伤害前 6 名</span></span>
-      <span class="rank-head"><span>队员 / 职业</span>${heading}</span>
-      ${rows}<span class="rank-team"><span>团队 DPS</span>${totals}</span>`;
-    stage.prepend(board);
-    stage.setAttribute('aria-label', '按' + sort.title + '排名，' + board.innerText.replace(/\s+/g,' ') + '，查看原图');
+// Each viewport and highlight uses the original anonymous screenshot scaled to 700 units wide.
+// Rows on narrow screens reproduce only the relevant values. Index 0 is the header.
+window.GazeSlides = {
+  ranks: {
+    area: '海加尔峰 · 19 场首领战', title: '只看击杀，谁进了前五？',
+    stat: '<span>471.8</span> <i>→</i> 528.4 <small>DPS</small>',
+    detail: '队员 12 在全部首领战排第 6。只看 9 场击杀，他超过了同为战士的队员 15，升到第 5。',
+    caption: '仅击杀 · 9 场伤害榜', file: 'boss-kills',
+    view: [135,87.8,275], mark: [139,160.9,265,13.5],
+    focus: 2, rows: ["排名|队员|击杀 DPS","第 4|队员 06|531.5","第 5|队员 12|528.4","第 6|队员 15|495.0","第 7|队员 19|485.0"]
+  },
+  thorns: {
+    area: '海加尔峰 · 缚梦者尼苏斯', title: '前 5 秒，谁打荆棘最多？',
+    stat: '6,308 <small>点伤害</small>',
+    detail: '第一波有 13 人出手。前 5 秒队员 11 打得最多，整波伤害最高的却是队员 14。',
+    caption: '第一波 · 前 5 秒伤害', file: 'thorns-wave',
+    view: [386,196,309], mark: [397,232.5,288,15],
+    focus: 2, rows: ["队员|整波伤害|前 5 秒","队员 14|10,653|5,050","队员 11|8,879|6,308","队员 05|7,627|4,072","队员 03|7,375|4,667"]
+  },
+  death: {
+    area: '奥妮克希亚 · 第二轮吐息', title: '吐息时倒地，死于吐息吗？',
+    stat: '3.113 <small>秒</small>',
+    detail: '同期倒下的 3 人，最后一击都是火球术。队员 17 连吃两发火球，中间只回了 313 点血。',
+    caption: '队员 17 · 阵亡前的伤害与治疗', file: 'death-4',
+    view: [416,156,266], mark: [437,225,135,18],
+    focus: 3, rows: ["顺序|技能|数值","第 1 发|火球术|−3,423","治疗|急救|+313","第 2 发|火球术|−3,491","间隔|两发火球|3.113 秒"]
+  },
+  guard: {
+    area: '奥妮克希亚 · 接怪防护', title: '谁给坦克上了灵感？',
+    stat: '13.4<small>%</small>',
+    detail: '队员 07 施加的灵感，覆盖了坦克接怪时间的 13.4%。同一张表还能查其他施加者和增益覆盖。',
+    caption: '接怪期间 · 增益来源', file: 'aura-providers',
+    view: [5,7,542], mark: [16,159,509,33],
+    focus: 3, rows: ["施加者|效果|接怪覆盖","队员 34|先祖坚韧|19.2%","队员 31|先祖坚韧|11.5%","队员 07|灵感|13.4%","队员 26|灵感|0.1%"]
+  },
+  replay: {
+    area: '奥妮克希亚 · 第一轮吐息', title: '吐息前，队伍站在哪里？',
+    stat: '03:58<small>.800</small>',
+    detail: '这一轮 5 人受到吐息伤害，3 人被直接击杀。把回放停在吐息前，按职业颜色查看队伍站位。',
+    caption: '第一轮 · 吐息前的队形', file: 'replay',
+    view: [201,181,280], mark: [305,196,122,85],
+    focus: 0, rows: []
+  },
+  practice: {
+    area: '奥妮克希亚 · 潜行者', title: '切割断了，哪次值得复盘？',
+    stat: '15.9 <small>秒</small>',
+    detail: '这段空档里用了两次刺骨，可以回看终结技的选择。另一次中断长达 74.9 秒，先查当时是否需要转火。',
+    caption: '提升建议 · 终结技选择', file: 'context',
+    view: [231,79,295], mark: [243,120,270,17],
+    focus: 2, rows: ["时间|记录|数值","02:09|切割中断|15.9 秒","空档内|刺骨|2 次","空档内|直接伤害|23 次","02:25|切割|再次生效"]
   }
-
-  function draw(stage, name, index) {
-    const shot = stage.querySelector('img');
-    const previous = ranks.find(scope => url(scope.name) === shot.getAttribute('src'));
-    if (shot.getAttribute('src') !== url(name)) shot.src = url(name);
-    const sort = ranks.find(scope => scope.name === name);
-    stage.querySelector('.rank-board')?.remove();
-    stage.classList.toggle('is-rank', !!sort);
-    if (sort) {
-      drawRanks(stage, sort, previous);
-      return;
-    }
-    const [label, headline, [x,y,w], [l,t,a,b]] = cues[name][index];
-    const position = (el, left, top, width, height) => {
-      el.style.left = (left-x)*100/w + '%';
-      el.style.top = (top-y)*250/w + '%';
-      el.style.width = width*100/w + '%';
-      if (height) el.style.height = height*250/w + '%';
-    };
-    position(shot, 0, 0, 700);
-    position(stage.querySelector('.spot'), l, t, a, b);
-    stage.querySelector('.cue').textContent = label;
-    stage.querySelector('.finding').textContent = headline;
-  }
-  window.GazeTour = {count: name => cues[name]?.length ?? 1, draw, url};
-})();
+};
