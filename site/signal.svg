@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 233" preserveAspectRatio="none">
+  <style>
+    .beam { stroke-dasharray: 13 100; stroke-dashoffset: 13; animation: trace 5.6s linear infinite }
+    .star { transform-box: fill-box; transform-origin: center; animation: gleam 5.6s ease-in-out infinite both }
+    @keyframes trace { 0% {stroke-dashoffset:13} 78%,100% {stroke-dashoffset:-100} }
+    @keyframes gleam {
+      0%,48%,74%,100% {opacity:0;transform:scale(.35) rotate(-18deg)}
+      59% {opacity:1;transform:scale(1.1) rotate(0deg)}
+    }
+    @media(prefers-reduced-motion:reduce) { .star,.beam { animation:none; opacity:0 } }
+  </style>
+  <defs>
+    <path id="pulse" pathLength="100" d="M240 222l20-9 20 9 10-9 13 7 13-3 15 4 12-7 18 7 20-12 9 4 13-5 13-6 13 15 9-3 7 2 13-10 7 4 8-9 16 12 19-27 20 27 10-4 13 6 12-8 10 5 7-2 11 4"/>
+    <path id="glint" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13"/>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#pulse" class="beam" stroke="#ffe999" stroke-width="8" opacity=".38"/>
+    <use href="#pulse" class="beam" stroke="#fffef2" stroke-width="2.7"/>
+  </g>
+  <g fill="#fff8ce">
+    <use href="#glint" x="508" y="186" class="star"/>
+    <use href="#glint" x="653" y="93" class="star" style="animation-delay:-1.8s"/>
+    <use href="#glint" x="424" y="63" class="star" style="animation-delay:-2.9s"/>
+    <use href="#glint" x="268" y="61" class="star" style="animation-delay:1.25s"/>
+  </g>
+</svg>

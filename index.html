@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1e">
   <title>火眼金睛 · 魔兽世界国服无限服战斗日志复盘工具</title>
-  <meta name="description" content="火眼金睛是免费的 Windows 战斗日志复盘工具。回看魔兽世界国服无限服团本的死亡、转火、坦克防护与个人手法。日志在本机分析，内置模拟战斗。">
+  <meta name="description" content="火眼金睛是免费的 Windows 战斗日志复盘工具。对比魔兽世界国服无限服团本的首领战 DPS，回看死亡、转火、坦克防护与个人手法。日志在本机分析，内置模拟战斗。">
   <meta property="og:title" content="火眼金睛 · 魔兽世界国服无限服战斗复盘">
-  <meta property="og:description" content="回看倒地前 10 秒，查清每一波转火。免费下载 Windows 版，战斗日志无需上传。">
+  <meta property="og:description" content="切换全部首领和仅击杀的 DPS 榜，逐波查转火。免费下载 Windows 版，战斗日志无需上传。">
   <meta property="og:image" content="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/golden-gaze-hero.png">
   <link rel="icon" href="site/monkey.svg" type="image/svg+xml">
   <link rel="preload" href="images/golden-gaze-hero.png" as="image">
-  <link rel="stylesheet" href="site/style.css">
-  <script src="site/usage.js" defer></script>
-  <script src="site/site.js" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=home-dps-1">
+  <script src="site/usage.js?v=home-dps-1" defer></script>
+  <script src="site/tours.js?v=home-dps-1" defer></script>
+  <script src="site/site.js?v=home-dps-1" defer></script>
 </head>
 <body id="home">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,6 +28,7 @@
     <symbol id="skull" viewBox="0 0 24 24"><path d="M7 17c-2.6 0-4-2.7-4-6a9 9 0 1 1 18 0c0 3.3-1.5 6-4 6v4H7zM10.4 19v2m3.2-2v2"/><circle cx="8.5" cy="11.5" r="1.6"/><circle cx="15.5" cy="11.5" r="1.6"/></symbol>
     <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.6 5.4v6.2q0 5.9 8.4 10.4 8.4-4.5 8.4-10.4V5.4Z M12 8v8m-4-4h8"/></symbol>
+    <symbol id="podium" viewBox="0 0 24 24"><path d="M2 21V10h6v11m0 0V4h8v17m0 0v-8h6v8H2Z"/></symbol>
     <symbol id="chart" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 8-9m-6 0h6v6"/></symbol>
     <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="6" r="2.6"/><path d="M7.6 18H18a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h10"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
@@ -57,10 +59,10 @@
       <div class="art" aria-hidden="true"></div>
       <div class="wrap">
         <div class="hero-copy">
-          <p class="eyebrow">魔兽世界 · 国服无限服</p>
+          <p class="eyebrow">魔兽世界 · 国服无限服战斗复盘</p>
           <h1 id="title">火眼金睛</h1>
-          <p class="headline">打完团，把倒地前 10 秒看明白</p>
-          <p class="summary">逐波查转火，回放走位，找出自己的施法空档。<br>拖入战斗日志，在本机复盘，无需上传。</p>
+          <p class="headline">从整晚的输出榜，查到倒地前 10 秒</p>
+          <p class="summary">首领战 DPS 榜，一键切换<strong>全部尝试</strong>和<strong>仅击杀</strong>。<br>点开队员，查技能命中率、转火伤害和施法空档。</p>
           <div class="actions">
             <div class="download">
               <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.21/GoldenGaze-v0.20.21-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
@@ -72,11 +74,11 @@
                 <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.21/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
               </div>
             </div>
-            <a class="secondary" href="#cases">体验复盘<svg><use href="#arrow"/></svg></a>
+            <a class="secondary" href="#cases">看 DPS 榜<svg><use href="#arrow"/></svg></a>
           </div>
           <div class="build-info">
             <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.21</a>
-            <span>Windows x64</span><span>自带运行库</span>
+            <span>Windows x64</span><span>日志在本机分析</span>
           </div>
         </div>
       </div>
@@ -84,30 +86,62 @@
     <section id="cases" class="wrap section">
       <div class="section-heading">
         <h2>实战复盘</h2>
+        <span class="case-source">海加尔峰与奥妮克希亚的匿名记录</span>
         <a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/raid.md">完整实战图册 <svg><use href="#link"/></svg></a>
       </div>
       <div class="categories" aria-label="复盘主题" role="group">
-        <button aria-pressed="true" data-case="death"><svg><use href="#skull"/></svg>死亡分析</button>
-        <button aria-pressed="false" data-case="thorns"><svg><use href="#target"/></svg>召唤转火</button>
-        <button aria-pressed="false" data-case="guard"><svg><use href="#shield"/></svg>坦克防护</button>
-        <button aria-pressed="false" data-case="replay"><svg><use href="#route"/></svg>走位回放</button>
-        <button aria-pressed="false" data-case="practice"><svg><use href="#chart"/></svg>个人提升</button>
+        <button aria-pressed="true" data-case="ranks" aria-controls="case-content">
+          <span><svg aria-hidden="true"><use href="#podium"/></svg>首领 DPS</span>
+          <small><span class="qualifier">全部 </span>19 场 · 9 次击杀</small>
+        </button>
+        <button aria-pressed="false" data-case="death" aria-controls="case-content">
+          <span><svg aria-hidden="true"><use href="#skull"/></svg>死亡分析</span>
+          <small>3.113 秒两发火球</small>
+        </button>
+        <button aria-pressed="false" data-case="thorns" aria-controls="case-content">
+          <span><svg aria-hidden="true"><use href="#target"/></svg>召唤转火</span>
+          <small>6 波荆棘谁先打？</small>
+        </button>
+        <button aria-pressed="false" data-case="guard" aria-controls="case-content">
+          <span><svg aria-hidden="true"><use href="#shield"/></svg>坦克防护</span>
+          <small>灵感是谁给的？</small>
+        </button>
+        <button aria-pressed="false" data-case="replay" aria-controls="case-content">
+          <span><svg aria-hidden="true"><use href="#route"/></svg>走位回放</span>
+          <small>吐息前队伍站位</small>
+        </button>
+        <button aria-pressed="false" data-case="practice" aria-controls="case-content">
+          <span><svg aria-hidden="true"><use href="#chart"/></svg>个人提升</span>
+          <small>切割断了 74.9 秒</small>
+        </button>
       </div>
-      <div class="showcase">
+      <div class="showcase" id="case-content">
         <div class="question" aria-live="polite">
-          <p class="place" id="encounter">奥妮克希亚的巢穴</p>
-          <h3 id="question">第二轮吐息前后倒了 3 人，几个是被吐息击杀的？</h3>
+          <p class="place" id="encounter">海加尔峰 · 首领战 DPS</p>
+          <h3 id="question">整晚 19 场首领战，只看 9 场击杀，团队 DPS 怎么变？</h3>
           <div id="answers" role="group" aria-labelledby="question"></div>
-          <noscript>0 人。这三人的最后一击都是火球术。其他案例请看完整实战图册。<style>.categories,#options,[data-copy],#nav-toggle{display:none}</style></noscript>
+          <noscript>全部 19 场的团队 DPS 为 6,466.6，仅击杀 9 场为 6,906.4。按总伤害排名，场外小怪不计入。<style>.categories,#options,[data-copy],#nav-toggle{display:none}</style></noscript>
           <div id="result" hidden><strong id="verdict"></strong><p id="explanation"></p></div>
           <div class="case-actions">
-            <a id="case-link" class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#黑龙复盘">查看操作步骤 <svg><use href="#arrow"/></svg></a>
+            <a id="case-link" class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#对比与汇总">查看操作步骤 <svg><use href="#arrow"/></svg></a>
             <button class="more" data-copy="challenge"><svg><use href="#copy"/></svg>发给队友猜</button>
           </div>
         </div>
         <figure>
-          <a href="images/raid/breaths.png" class="screen" id="preview" aria-label="放大实战截图"><img id="shot" src="images/raid/breaths.png" alt="黑龙四轮吐息与致命记录" width="2109" height="1360"><span><svg><use href="#zoom"/></svg></span></a>
-          <figcaption><span>匿名实战 · 点击图片放大</span><div id="views"></div></figcaption>
+          <a href="images/raid/boss-all.png" class="screen" id="preview" aria-label="查看完整首领战排名">
+            <span class="cue"></span><strong class="finding"></strong>
+            <span class="lens"><img id="shot" src="images/raid/boss-all.png" alt="海加尔峰全部首领战的团队伤害和 DPS"><span class="spot"></span></span>
+            <span class="clockbar"></span>
+          </a>
+          <figcaption>
+            <div id="views" role="group" aria-label="查看不同截图"></div>
+            <div class="playback" hidden>
+              <button id="prev" aria-label="上一步">‹</button>
+              <button id="play">暂停</button>
+              <button id="next" aria-label="下一步">›</button>
+            </div>
+            <a class="original-link" href="images/raid/boss-all.png" id="full-shot"><svg><use href="#zoom"/></svg>原图</a>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -119,7 +153,7 @@
         </div>
         <ol class="steps">
           <li><h3>打开程序</h3><p>下载免安装版，把 ZIP 完整解压到一个文件夹，双击「火眼金睛.exe」。不用放进游戏插件目录。</p><a class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">前往下载页 <svg><use href="#link"/></svg></a></li>
-          <li><h3>用演示数据查一次阵亡</h3><p>点「演示数据」，在「全部战斗」里选「黑喉要塞 → 副本总览」。打开「死亡分析」，看青岚倒地前的护盾和最后一击。</p><a class="inline" href="images/deathreview.png" id="demo">对照演示截图 <svg><use href="#zoom"/></svg></a></li>
+          <li><h3>用演示数据查一次阵亡</h3><p>点「演示数据」，在「全部战斗」里选「黑喉要塞 → 副本总览」。打开「死亡分析」，看青岚倒地前的护盾和最后一击。</p><a class="inline" href="images/deathreview.png" id="demo">看阵亡前的演示 <svg><use href="#zoom"/></svg></a></li>
           <li><h3>导入自己的战斗</h3><p>开团前启用高级战斗日志。确认没有在记录后，输入 <code>/combatlog</code>。打完团，把 Logs 文件夹里的 <code>WoWCombatLog*.txt</code> 拖进窗口。</p><button class="inline" data-copy="command">复制记录命令 <svg><use href="#copy"/></svg></button></li>
         </ol>
       </div>

@@ -9,6 +9,15 @@
   // Each question uses only the public, anonymized images from the project atlas.
   const dragon = '奥妮克希亚的巢穴';
   const cases = {
+    ranks: {
+      name: '海加尔峰 · 首领战 DPS',
+      question: '整晚 19 场首领战，只看 9 场击杀，团队 DPS 怎么变？',
+      choices: ['上升', '下降', '不变'], answer: 0,
+      fact: '这次从 6,466.6 升到 6,906.4。',
+      detail: '在「首领战」切换「全部」与「仅击杀」，对比两张榜。按总伤害排名，同时显示 DPS。统计包含战斗中的召唤物，排除场外小怪。换范围后匿名编号可能变化。',
+      section: '对比与汇总',
+      images: [['boss-all','全部 19 场','海加尔峰全部首领战的伤害和 DPS'], ['boss-kills','仅击杀 9 场','海加尔峰仅击杀场次的伤害和 DPS']]
+    },
     death: {
       name: dragon,
       question: '第二轮吐息前后倒了 3 人，几个是被吐息击杀的？',
@@ -70,6 +79,55 @@
     parent.replaceChildren(...group);
     return group;
   }
+  const tour = window.GazeTour;
+  const stage = byId('preview');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const controls = document.querySelector('.playback');
+  let steps = [], current = 0, paused = motion.matches, onScreen = false, timerId;
+  const play = byId('play');
+  function schedule() {
+    clearTimeout(timerId);
+    const running = onScreen && !paused && !document.hidden && !document.querySelector('dialog[open]');
+    stage.classList.toggle('playing', running);
+    play.textContent = paused ? '播放' : '暂停';
+    if (running) timerId = setTimeout(() => showStep(current + 1), 4300);
+  }
+  function showStep(n) {
+    current = (n + steps.length) % steps.length;
+    const { name, index, button, description } = steps[current];
+    for (const b of byId('views').children) b.setAttribute('aria-pressed', String(button === b));
+    byId('full-shot').href = stage.href = tour.url(name);
+    stage.setAttribute('aria-label', description + '，查看原图');
+    byId('shot').alt = description;
+    tour.draw(stage, name, index);
+    stage.dataset.step = (current + 1) + ' / ' + steps.length;
+    // Restart the pointer cue even when two steps share the same capture.
+    stage.getAnimations({subtree:true}).forEach(a => a.currentTime = 0);
+    schedule();
+  }
+  function seek(n) { paused = true; showStep(n) }
+  byId('prev').onclick = () => seek(current-1);
+  byId('next').onclick = () => seek(current+1);
+  play.onclick = () => { paused = !paused; schedule() };
+  controls.hidden = false;
+  motion.onchange = () => { paused = motion.matches; schedule() };
+  document.addEventListener('visibilitychange', schedule);
+  stage.onfocus = () => { if (stage.matches(':focus-visible')) { paused = true; schedule() } };
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('close', schedule);
+    dialog.addEventListener('beforetoggle', () => queueMicrotask(schedule));
+  });
+  new IntersectionObserver(entries => {
+    onScreen = entries[0].isIntersecting;
+    schedule();
+  }).observe(stage);
+  function setTour(images) {
+    const views = buttons(byId('views'), images.map(image => image[1]), i =>
+      seek(steps.findIndex(s => s.button === views[i]) + (images[i][0].startsWith('boss-') ? 1 : 0)));
+    steps = images.flatMap(([name,,description], i) =>
+      Array.from({length:tour.count(name)}, (_,index) => ({name,index,button:views[i],description})));
+    showStep(paused && images[0][0] === 'boss-all' ? 1 : 0);
+  }
   const topics = document.querySelectorAll('[data-case]');
   function selectCase(topic) {
     const item = cases[topic.dataset.case];
@@ -78,21 +136,22 @@
     byId('question').textContent = item.question;
     byId('case-link').href = guide + item.section;
     byId('result').hidden = true;
-    const views = buttons(byId('views'), item.images.map(image => image[1]), i => {
-      const [name, , description] = item.images[i];
-      byId('preview').href = byId('shot').src = 'images/raid/' + name + '.png';
-      byId('shot').alt = description;
-    });
-    views[0].click();
+    setTour(item.images);
     buttons(byId('answers'), item.choices, (i, answers) => {
       answers[item.answer].classList.add('correct');
       byId('verdict').textContent = (i === item.answer ? '答对了！' : '答案是' + item.choices[item.answer] + '。') + item.fact;
       byId('explanation').textContent = item.detail;
       byId('result').hidden = false;
-      if (item === cases.death) views[1].click();
+      if (item === cases.death) showStep(tour.count('breaths'));
+      if (item === cases.ranks) showStep(steps.length - 1);
     });
   }
-  topics.forEach(topic => { topic.onclick = () => selectCase(topic) });
+  topics.forEach(topic => {
+    topic.onclick = () => {
+      selectCase(topic);
+      if (stage.getBoundingClientRect().bottom > window.innerHeight) byId('cases').scrollIntoView();
+    };
+  });
   function linkedCase() {
     const linked = Array.from(topics).find(t => location.hash === '#case-' + t.dataset.case);
     if (!linked) return false;
@@ -100,6 +159,7 @@
     byId('cases').scrollIntoView({behavior:'instant'});
     return true;
   }
+  document.querySelector('.secondary').onclick = () => selectCase(topics[0]);
   if (!linkedCase()) selectCase(topics[0]);
   window.addEventListener('hashchange', linkedCase);
 
@@ -156,30 +216,43 @@
     scale.textContent = original ? '适应屏幕' : '原图大小';
     scale.setAttribute('aria-pressed', String(original));
   }
-  scale.onclick = () => resizeImage(!gallery.classList.contains('original'));
+  const demoMovie = 'images/motion/demo.webp';
+  const showingDemo = () => large.getAttribute('src') === demoMovie;
+  scale.onclick = () => {
+    if (showingDemo()) {
+      large.src = byId('demo').href;
+      resizeImage(false);
+      return;
+    }
+    resizeImage(!gallery.classList.contains('original'));
+  };
   large.onclick = e => {
+    if (showingDemo()) { scale.click(); return }
     const x = e.offsetX / large.clientWidth, y = e.offsetY / large.clientHeight;
     scale.click();
     const view = large.parentElement;
     view.scrollLeft = x * large.clientWidth - view.clientWidth / 2;
     view.scrollTop = y * large.clientHeight - view.clientHeight / 2;
   };
-  for (const link of [byId('demo'), byId('preview')]) {
+  for (const link of [byId('demo'), stage, byId('full-shot')]) {
     link.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      large.alt = byId('caption').textContent = link.id === 'preview' ? byId('shot').alt : '演示数据 · 青岚阵亡前 10 秒';
-      large.src = link.href;
+      large.alt = byId('caption').textContent = link.id !== 'demo' ? byId('shot').alt : '演示数据 · 青岚阵亡前 10 秒';
+      large.src = link.id === 'demo' && !motion.matches ? demoMovie : link.href;
       resizeImage(false);
+      if (showingDemo()) scale.textContent = '查看原图';
       gallery.showModal();
+      schedule();
     };
   }
 
+  large.addEventListener('error', () => { if (showingDemo()) scale.click() });
   const site = location.protocol === 'https:' ? location.href.split(/[?#]/)[0] : repo;
   const copy = {
     command: ['/combatlog', '已复制 /combatlog'],
     download: [latest, '下载地址已复制，发到电脑上打开即可'],
-    share: ['「火眼金睛」可以复盘魔兽世界国服无限服的战斗，回看倒地前 10 秒，逐波查转火。日志在本机分析，没日志也能用内置演示试一次。' + site, '分享文案已复制']
+    share: ['「火眼金睛」可以复盘魔兽世界国服无限服的战斗，回看倒地前 10 秒，逐波查转火，对比全部首领战和仅击杀的 DPS。日志在本机分析，没日志也能用内置演示试一次。' + site, '分享文案已复制']
   };
   function challenge() {
     const key = document.querySelector('[data-case][aria-pressed=true]').dataset.case;
