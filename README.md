@@ -1,59 +1,65 @@
-# 火眼金睛 · 《魔兽世界》国服无限服战斗复盘工具
+<h1 align="center">火眼金睛 · 战斗复盘</h1>
 
-**[每波谁先转火？](#实战案例)　[吐息时倒下，死因是什么？](raid.md#黑龙减员)　[谁给坦克上了灵感？](#光环覆盖)　[切割断了，有机会补吗？](#个人手法)**
+<p align="center"><strong>《魔兽世界》国服无限服</strong>　·　Windows x64</p>
 
-拖入游戏战斗日志就能在本机复盘，无需上传日志。没有日志也可以先打开「演示数据」。
+<p align="center">
+  <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><strong>🌐 访问官网</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest"><strong>下载最新版</strong></a> · <a href="guide.md">图文指南</a>
+</p>
 
-**[下载最新版 · Windows x64](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)**　·　[第一次使用](#第一次使用)　·　[图文使用说明](guide.md)　·　[16 张匿名实战截图](raid.md)
+[![火眼金睛 · 谁在摸鱼？谁在救场？点击横幅进入官网，体验五个匿名实战案例](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/golden-gaze-hero.png)](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)
 
-[![魔兽世界 · 国服无限服 | 火眼金睛 · 谁在摸鱼？谁在救场？团队复盘 · 机制分析 · 个人提升](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/golden-gaze-hero.png)](images/golden-gaze-hero.png)
+[**快速上手**](#第一次使用)　拖入战斗日志，从全团排名查到每一次施法和命中。日志只在本机分析。
+
+**没有日志？先在官网试一道实战题**，答完就能看匿名截图和解析。
+
+[黑龙减员](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-death) · [荆棘转火](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-thorns) · [坦克防护](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-guard) · [走位](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-replay) · [手法](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-practice)
 
 ## 实战案例
 
-以下截图来自海加尔峰和奥妮克希亚的巢穴，角色名已替换为队员编号。点图可放大。
-
-| [**海山转火**](guide.md#召唤转火) · 每波荆棘谁先打、谁打得多？ | [**黑龙减员**](guide.md#黑龙复盘) · 吐息时倒下，真是吐息打死的吗？ |
+| 海山 · 谁先打荆棘？ | 黑龙 · 死于吐息？ |
 | --- | --- |
-| 6 波、30 根荆棘。第一波 **13 人**出手，共打了 **63,597** 点伤害。选一波就能看每个人的首击时间、前 5 秒伤害和总伤害。 | 第二轮吐息期间倒了 **3 人**，最后一击**全是火球术**。按轮次看吐息命中，再回到死亡记录，逐笔核对伤害和治疗。 |
-| [![第一波荆棘的队员贡献、首击时间和伤害排名](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/thorns-wave.png)](images/raid/thorns-wave.png) | [![奥妮克希亚四轮吐息，第二轮没有吐息致命命中](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/breaths.png)](images/raid/breaths.png) |
-| [对比第 4 把灭团和第 5 把击杀](raid.md#海山转火) | [回看走位、两发火球和中间的一次急救](raid.md#黑龙减员) |
+| [![缚梦者尼苏斯第一波荆棘的队员贡献、首击时间和伤害](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/thorns-wave.png)](images/raid/thorns-wave.png) | [![职业颜色标出队员，回放黑龙吐息前的站位和移动轨迹](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/replay.png)](images/raid/replay.png) |
+| 6 波共 30 根荆棘。第一波 **13 人**出手，合计 **63,597** 点伤害。选中一波，按首击时间、前 5 秒伤害和受困时长核对解围分工。 | 第二轮吐息期间 **3 人阵亡**，最后一击全是**火球术**。把走位和死亡记录对齐，能看到队员 17 两次中招只隔了 **3.113 秒**。 |
+| [看每波贡献](guide.md#召唤转火) · [对比灭团和击杀](raid.md#海山转火) | [回放队形](guide.md#走位回放) · [看两发火球之间的治疗](raid.md#黑龙减员) |
+
+**总伤害第一，关键目标也打得最多吗？** 在「本场排名」打开[有效输出](guide.md#有效输出)，把首领本体、关键转火和其他目标分开看。有效伤害只累加前两类，并扣掉过量。可以按分工调整目标分类、选择是否计入宠物，也能切到「全部首领」或「只看击杀」看整晚排名。
 
 ## 光环覆盖
 
-**坦克挨打时，灵感或先祖坚韧在吗？** 这场黑龙战里，坦克接怪期间的合计覆盖率为 **44.2%**。黑龙打出 70 次近战伤害，其中 **31 次**至少有一种增益生效。
+**坦克挨打时，谁给了灵感或先祖坚韧？** 在「坦克防护」选「灵感 / 先祖任一」，鼠标停在坦克名字上，就能看每位施加者覆盖了多久、赶上了几次近战命中。
 
-在[坦克防护](guide.md#坦克防护)里选「灵感 / 先祖任一」，**鼠标停在坦克名字上**，就能看到每个人给了什么、覆盖了多久。队员 34 的先祖坚韧覆盖了 **19.2%** 的接怪时间，队员 07 的灵感覆盖了 **13.4%**。合计时重叠部分只算一次。
+[![坦克防护演示，悬停显示四名施加者、覆盖时间和受击时的增益记录](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/tank-hover.gif)](images/raid/aura-providers.png)
 
-[![鼠标停在坦克队员 01 的名字上，弹出灵感和先祖坚韧的总覆盖率、4 名施加者明细及受击时覆盖次数](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/tank-hover.gif)](images/raid/tank-hover.gif)
+这场黑龙战里，按接怪时间算，增益覆盖了 **44.2%**。按实际挨打的次数算，**70 刀里有 31 刀**带着增益。点开最长的 **24.072 秒**空档，还能查那段时间挨了哪几刀、谁先抬了血线。
 
-[放大看 4 名施加者的明细](images/raid/aura-providers.png)　·　[按施加者筛选其他光环](guide.md#按施加者查看光环)　·　[血线掉下去，谁先抬了一口？](raid.md#团队配合)
+[看 4 名施加者明细](images/raid/aura-providers.png)　·　[按施加者查其他光环](guide.md#按施加者查看光环)　·　[查换坦和嘲讽](guide.md#换坦衔接)　·　[查低血量后的第一口治疗](guide.md#治疗衔接)
 
 ## 个人手法
 
-**切割断了 74.9 秒和 15.9 秒，先看哪一段？** 队员 12 在较短的空档里用了两次刺骨，值得先回看当时的连击点和能量。较长的那段里，他打过黑龙和雏龙，系统把它单列为「待核对」，方便结合转火分工判断。[查看提升建议的判断条件](guide.md#提升建议)
+| 输出打到了哪里？ | 断档时能补吗？ |
+| --- | --- |
+| [![把 55 只奥妮克希亚雏龙合并，查看每位队员的伤害和 DPS](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/whelps.png)](images/raid/whelps.png) | [![潜行者的两段切割空档，分别对照终结技和转火记录](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/context.png)](images/raid/context.png) |
+| **55 只雏龙**合并看。计算 DPS 时只用它们在场的时间，多只同时出现的秒数只算一次。点队员，在技能占比旁查命中率和未命中原因。 | 同一位潜行者，切割断了 **74.9 秒**和 **15.9 秒**。长的那段打过黑龙和雏龙，先核对转火分工。短的那段用了两次刺骨，值得回看当时的连击点和能量。 |
+| [核对 DPS 用时](guide.md#分身在场时间怎么算) · [查看命中率](guide.md#命中率) | [查看提升建议](guide.md#提升建议) · [对照施法时间轴](guide.md#施法时间轴) |
 
-[![队员 12 的两次切割空档，一次建议回看，另一次因多个目标待核对](https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/context.png)](images/raid/context.png)
+[16 张匿名实战截图](raid.md)　·　[海加尔峰实战海报](images/raid/hyjal-banner.png)　·　[奥妮克希亚实战海报](images/raid/onyxia-poster.png)
 
-[查看技能占比和命中率](guide.md#命中率)　·　[合并 55 只雏龙看伤害](raid.md#个人手法)　·　[对照施法时间轴](guide.md#施法时间轴)
+## 团长复盘
 
-<details>
-<summary>海加尔峰与黑龙实战海报</summary>
-
-<p align="center">
-  <a href="images/raid/hyjal-banner.png"><img src="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/hyjal-banner.png" width="77%" alt="海加尔峰实战横幅，6 波荆棘，30 根全打到！"></a>
-  <a href="images/raid/onyxia-poster.png"><img src="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/v0.20.17/images/raid/onyxia-poster.png" width="20.5%" alt="奥妮克希亚实战海报，4 次吐息，7 次致命命中"></a>
-</p>
-
-</details>
+| 想查什么 | 从这里开始 |
+| --- | --- |
+| 开怪时发生了什么？ | [开怪排查](guide.md#开怪排查)把首刀目标、队友第一次动作、第一笔伤害和嘲讽分开列出。疑似引怪还要结合现场判断。 |
+| 这把从哪儿开始崩的？ | [复盘要点](guide.md#排查灭团)定位首次连续减员。「团队风险」再查多人承伤、漏断、驱散和[减伤协同](guide.md#减伤协同)。 |
+| 哪一轮机制出了问题？ | 按轮回看[深穴](guide.md#深穴逐轮复盘)和[黑龙吐息](guide.md#黑龙复盘)，看[多目标血量](guide.md#多目标血量)。荒野之王可逐波查[小精灵的凝视与引爆](guide.md#召唤转火)。 |
+| 改分工后有好转吗？ | [首领对比](guide.md#对比与汇总)对齐两把的共同时间，[变化追踪](guide.md#变化追踪)核对近期减员、漏断和转火。跨日志可看「开荒趋势」。 |
+| 下一把怎么安排？ | [团长摘要](guide.md#团长摘要)提取要优先核对的记录。复制匿名文字，或选好机制轮次和坦克，[保存复盘图](guide.md#分享复盘)发给队友。 |
 
 ## 第一次使用
 
-1. **下载并启动。** 在[下载页](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)选 `portable.zip`，完整解压后双击 `火眼金睛.exe`。想从开始菜单启动可选 `setup.msi`。两个包任选其一，均自带运行库。[安装与校验](guide.md#安装与更新)
-2. **先用演示数据试一次。** 在左下角选「奥妮克希亚」第 2 把，点伤害榜的「青岚」。下方能看到寒冰箭占 **69.5%**，点命中率可查判定明细。在上方曲线拖选几秒，右键恢复整场。
-3. **换成自己的战斗。** 按 **Ctrl+O** 或拖入游戏 `Logs` 文件夹里的 `WoWCombatLog*.txt`，再选副本和第几把。[还没有日志？从这里开始记录](guide.md#记录与打开日志)
+1. **打开客户端。** 在[下载页](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)选择免安装版 `portable.zip`，完整解压后双击 `火眼金睛.exe`。也可选安装版 `setup.msi`，两种都自带运行库。
+2. **先试一把。** 点「演示数据」，选「奥妮克希亚」第 2 把，再点伤害榜的「青岚」。下方能看到寒冰箭占 **69.5%**。在曲线上拖选几秒，右键恢复整场。
+3. **复盘自己的团。** [开启战斗日志](guide.md#记录与打开日志)后，把 `Logs` 里的 `WoWCombatLog*.txt` 拖入窗口。边打边看可选「实时跟读」。按 **Ctrl+K** 搜索功能。
 
-从 v0.20.0 起，分享版可点右下角版本号检查更新。v0.19.11 及更早版本需先[手动升级一次](guide.md#安装与更新)。检查更新时会连接 GitHub。
+从 v0.20.0 起，点右下角版本号可[检查更新](guide.md#安装与更新)，有匹配的增量包时会优先下载。[使用统计](guide.md#可选使用统计)默认关闭，开启后也不会上传战斗日志。
 
-v0.20.18 新增[可选使用统计](guide.md#可选使用统计)，默认关闭。愿意帮助改进复盘功能的玩家，可点右下角「使用统计」了解详情并自主开启，随时可以关闭。战斗日志始终在本机分析。
-
-[回到实战案例](#实战案例)　·　[更多图解](raid.md)　·　[安装与更新](guide.md#安装与更新)　·　[下载最新版](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)
+**官网**　[qq-kevin.github.io/Golden-Gaze-Releases/](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[下载最新版](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)　·　[反馈问题](https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues)
