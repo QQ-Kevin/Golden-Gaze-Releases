@@ -6,6 +6,17 @@
   <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><strong>🌐 访问官网</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest"><strong>下载最新版</strong></a> · <a href="guide.md">图文指南</a>
 </p>
 
+<a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><img width="100%" src="images/golden-gaze-hero.png" alt="火眼金睛 · 谁在摸鱼？谁在救场？点击查看六个匿名实战案例"></a>
+
+[**▶ 看六个实战案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
+
+## 从整晚排名查到倒地前 10 秒
+
+打开日志先选 **首领战**，在同一行查看全部尝试和击杀场次的排名、DPS。按 **Ctrl+G** 切到 **全部击杀**，再点队员看技能占比和命中率。翻看旧战斗时，后台仍能跟读新记录。
+
+<details>
+<summary>查看首领 DPS 排名示例</summary>
+
 <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github">
   <picture>
     <source media="(max-width: 570px)" srcset="images/recap-mobile.png">
@@ -13,11 +24,7 @@
   </picture>
 </a>
 
-[**▶ 看六个实战案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[第一次使用](#第一次使用)　·　[匿名实战图册](raid.md)
-
-## 从整晚排名查到倒地前 10 秒
-
-打开日志先选 **首领战**，在同一行查看全部尝试和击杀场次的排名、DPS。按 **Ctrl+G** 切到 **全部击杀**，再点队员看技能占比和命中率。翻看旧战斗时，后台仍能跟读新记录。
+</details>
 
 | 选择实战案例 | 从匿名记录里能看到什么 |
 | --- | --- |
@@ -28,7 +35,8 @@
 | [走位回放](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-replay) | 定位到 03:58.800，按职业颜色看第一轮吐息前的队形，再对照施法时间轴。[回放操作](guide.md#走位回放) |
 | [个人提升](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-practice) | 潜行者的切割中断了 15.9 秒，期间用了两次刺骨。另一次中断长达 74.9 秒，先核对当时的转火分工。[查看提升建议](guide.md#提升建议) |
 
-## 团长复盘
+<details>
+<summary><strong>团长复盘</strong>　开怪、减员和分工怎么查？</summary>
 
 | 想查什么 | 从这里开始 |
 | --- | --- |
@@ -39,7 +47,10 @@
 | 改分工后有好转吗？ | [首领对比](guide.md#对比与汇总)对齐两把的共同时间，[变化追踪](guide.md#变化追踪)核对近期减员、漏断和转火。跨日志可看「开荒趋势」。 |
 | 下一把怎么安排？ | [团长摘要](guide.md#团长摘要)提取要优先核对的记录。复制匿名文字，或选好机制轮次和坦克，[保存复盘图](guide.md#分享复盘)发给队友。 |
 
-## 第一次使用
+</details>
+
+<details>
+<summary><strong>第一次使用</strong>　从下载到导入日志</summary>
 
 1. **打开客户端。** 在[下载页](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)选择免安装版 `portable.zip`，完整解压后双击 `火眼金睛.exe`。也可选安装版 `setup.msi`，两种都自带运行库。
 2. **先试一把。** 点「演示数据」，选「奥妮克希亚」第 2 把，再点伤害榜的「青岚」。下方能看到寒冰箭占 **69.5%**。在曲线上拖选几秒，右键恢复整场。
@@ -47,5 +58,7 @@
 4. **边打边看。** 点「实时跟读」选游戏的 `Logs` 目录，新建日志也能跟上。翻看旧战斗时，点「跟读有更新」再选「回到最新战斗并自动跟读」。
 
 从 v0.20.0 起，点右下角版本号可[检查更新](guide.md#安装与更新)，有匹配的增量包时会优先下载。[使用统计](guide.md#可选使用统计)默认关闭，开启后也不会上传战斗日志。
+
+</details>
 
 **官网**　[qq-kevin.github.io/Golden-Gaze-Releases/](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[下载最新版](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)　·　[反馈问题](https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues)

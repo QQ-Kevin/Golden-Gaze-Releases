@@ -10,11 +10,11 @@
   <meta property="og:description" content="对比全部首领和仅击杀的个人 DPS 与排名，逐波查转火。免费下载 Windows 版，战斗日志无需上传。">
   <meta property="og:image" content="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/golden-gaze-hero.png">
   <link rel="icon" href="site/monkey.svg" type="image/svg+xml">
-  <link rel="preload" href="images/raid/boss-kills.png" as="image">
-  <link rel="stylesheet" href="site/style.css?v=showcase-1">
-  <script src="site/usage.js?v=showcase-1" defer></script>
-  <script src="site/tours.js?v=showcase-1" defer></script>
-  <script src="site/site.js?v=showcase-1" defer></script>
+  <link rel="preload" href="images/golden-gaze-hero.png" as="image">
+  <link rel="stylesheet" href="site/style.css?v=promo-2">
+  <script src="site/usage.js?v=promo-2" defer></script>
+  <script src="site/tours.js?v=promo-2" defer></script>
+  <script src="site/site.js?v=promo-2" defer></script>
 </head>
 <body id="home">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,10 +41,10 @@
     <div class="wrap bar">
       <a class="brand" href="#home"><img src="site/monkey.svg" width="45" height="45" alt="">火眼金睛</a>
       <nav id="nav" aria-label="主导航">
-        <a href="#home" aria-current="location">实战复盘</a>
+        <a href="#home" aria-current="page">实战复盘</a>
         <a href="#start">使用指南</a>
         <a href="#faq">常见问题</a>
-        <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases" data-dialog="updates">更新日志</a>
+        <a href="#updates">更新日志</a>
       </nav>
       <div class="tools">
         <a class="github" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases" aria-label="GitHub 项目主页"><svg><use href="#github"/></svg><span>GitHub</span></a>
@@ -65,13 +65,14 @@
   <main id="main">
     <section class="wrap showcase" id="cases" aria-label="实战复盘" aria-roledescription="轮播">
       <div class="intro">
-        <div>
+        <img class="promo" src="images/golden-gaze-hero.png" width="2172" height="724" alt="魔兽世界国服无限服 · 火眼金睛。谁在摸鱼？谁在救场？团队复盘、机制分析、个人提升" fetchpriority="high">
+        <div class="intro-text">
           <p class="kicker">《魔兽世界》国服无限服　·　战斗复盘</p>
-          <h1>从整晚的排名，查到倒地前 10 秒</h1>
-        </div>
-        <div class="build-info">
+          <h1>从整晚的排名，<br>查到倒地前 10 秒</h1>
+          <div class="build-info">
             <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.30</a>
             <span>Windows x64</span><span>日志在本机分析</span>
+          </div>
         </div>
       </div>
       <div class="viewer">
@@ -119,7 +120,7 @@
         </div>
       </div>
     </section>
-    <section class="guide section" id="start">
+    <section class="guide section" id="start" aria-label="使用指南">
       <div class="wrap">
         <div class="section-heading">
           <h2>第一次使用</h2>
@@ -132,7 +133,7 @@
         </ol>
       </div>
     </section>
-    <section class="wrap section faq" id="faq">
+    <section class="wrap section faq" id="faq" aria-label="常见问题">
       <div><h2>常见问题</h2><a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">反馈问题 <svg><use href="#link"/></svg></a></div>
       <div>
         <details><summary>战斗日志会上传吗？</summary><p>日志只在本机分析，断网也能复盘。检查更新时会访问 GitHub。客户端右下角的「使用统计」默认关闭，只有你主动开启后才会发送随机标识、版本、功能使用次数与时长、导入导出结果和错误类别等数据。统计不含日志、角色名或文件路径，随时可以关闭。官网统计单独选择。</p></details>
@@ -141,6 +142,32 @@
         <details><summary>为什么找不到上一场战斗？</summary><p>无限服的日志通常保存在 <code>World of Warcraft\_forever_\Logs\</code>，按修改时间找开团当晚的文件。<code>/combatlog</code> 是开关，重复输入会停止记录。没有记录的战斗无法补录，可以先用演示数据试用。</p></details>
         <details><summary>边打边看，怎么跟上最新一把？</summary><p>点「实时跟读」选择游戏的 Logs 目录。游戏另建日志时，程序会跟到最新文件。翻看旧战斗只会停住画面，后台继续读日志。点「跟读有更新」，选「回到最新战斗并自动跟读」即可跳回。按 F5 刷新也会保留跟读。</p></details>
         <details><summary>怎么把复盘结果发给队友？</summary><p>选「首领战」，在团队排名点「整晚复盘」，选队员保存匿名成绩单。单场可在「复盘要点」导出匿名报告或保存团长复盘图。分享前请先征得相关玩家许可，检查图片、文件名和文字，不要公开他人的原始日志。实战案例来自匿名记录，内置演示是另一组模拟战斗。</p></details>
+      </div>
+    </section>
+    <section id="updates" class="wrap section updates" aria-labelledby="updates-title">
+      <div class="section-heading">
+        <h2 id="updates-title">更新日志</h2>
+        <a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases">所有正式版本 <svg><use href="#link"/></svg></a>
+      </div>
+      <div id="releases">
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.30">v0.20.30　战斗范围、整晚复盘与实时跟读 <svg><use href="#link"/></svg></a></h3>
+        <p>先选首领战、全部击杀或具体场次。团队排名可以对照击杀成绩，整晚复盘可以保存匿名个人成绩单。翻看旧战斗、按 F5 刷新时，日志仍会继续跟读。</p>
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.21">v0.20.21　有效输出与 DPS 核对 <svg><use href="#link"/></svg></a></h3>
+        <p>首领榜可分开看本体和关键转火伤害。悬停队员行可核对计时、宠物贡献和排除量。复盘荒野之灵时，可从致命引爆查到本波排行和阵亡详情。</p>
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.20">v0.20.20　更新重试与断点续传 <svg><use href="#link"/></svg></a></h3>
+        <p>临时断网后自动重试。服务器支持时，整包可在本次下载中从断点继续。更新失败时可查看出错阶段和错误码。</p>
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.19">v0.20.19　荒野之灵、首领总榜与开怪排查 <svg><use href="#link"/></svg></a></h3>
+        <p>逐只回看小精灵的凝视、换人和引爆。首领伤害总榜可切换全部场次和仅击杀。排查开怪时，按时间核对陷阱、首刀和嘲讽。</p>
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.18">v0.20.18　自愿使用统计 <svg><use href="#link"/></svg></a></h3>
+        <p>新增「使用统计」，默认关闭。愿意帮助改进复盘功能时，可在客户端右下角查看详情并开启，随时可以关闭。战斗日志仍在本机分析。</p>
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.17">v0.20.17　团长摘要与变化追踪 <svg><use href="#link"/></svg></a></h3>
+        <p>对照近几把的减员、防护、打断和转火，点数字回看具体事件。死亡分析增加个人自保和同期治疗记录。</p>
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.5">v0.20.5　换坦衔接与团长复盘 <svg><use href="#link"/></svg></a></h3>
+        <p>逐轮核对嘲讽和接手首刀，回看深穴八场首领战。汇总近五把反复出现的问题，导出匿名团长复盘图。</p>
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.4">v0.20.4　黑龙复盘与个人提升 <svg><use href="#link"/></svg></a></h3>
+        <p>逐轮核对吐息与火球术。转火、位移等可能影响续期的片段单独列为「待核对」。</p>
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.0">v0.20.0　连续减员与波次复盘 <svg><use href="#link"/></svg></a></h3>
+        <p>从首次连续减员回看关键事件，按波次比较转火。分享版支持在客户端内检查更新。</p>
       </div>
     </section>
   </main>
@@ -164,31 +191,6 @@
     <p>同意后，浏览器会保存一个随机标识。火眼金睛通过 Cloudflare 接收这个标识、预设渠道类别和访问、案例答题、下载、支持、反馈、分享等操作次数，用来改进网站。不收集答案、完整网址、来源网址、战斗日志或游戏身份。</p>
     <p>按天汇总保存 90 天，首次参与日期保留至连续 90 天不活跃。关闭后清除本地标识并停止发送，已有统计按原期限清理。此选择仅用于官网，不影响下载与复盘。</p>
     <div><button data-consent="no">关闭统计</button><button data-consent="yes">开启统计</button></div>
-  </dialog>
-  <dialog id="updates" aria-labelledby="updates-title">
-    <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
-    <h2 id="updates-title">更新日志</h2>
-    <section id="releases">
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.30">v0.20.30　战斗范围、整晚复盘与实时跟读 <svg><use href="#link"/></svg></a></h3>
-      <p>先选首领战、全部击杀或具体场次。团队排名可以对照击杀成绩，整晚复盘可以保存匿名个人成绩单。翻看旧战斗、按 F5 刷新时，日志仍会继续跟读。</p>
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.21">v0.20.21　有效输出与 DPS 核对 <svg><use href="#link"/></svg></a></h3>
-      <p>首领榜可分开看本体和关键转火伤害。悬停队员行可核对计时、宠物贡献和排除量。复盘荒野之灵时，可从致命引爆查到本波排行和阵亡详情。</p>
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.20">v0.20.20　更新重试与断点续传 <svg><use href="#link"/></svg></a></h3>
-      <p>临时断网后自动重试。服务器支持时，整包可在本次下载中从断点继续。更新失败时可查看出错阶段和错误码。</p>
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.19">v0.20.19　荒野之灵、首领总榜与开怪排查 <svg><use href="#link"/></svg></a></h3>
-      <p>逐只回看小精灵的凝视、换人和引爆。首领伤害总榜可切换全部场次和仅击杀。排查开怪时，按时间核对陷阱、首刀和嘲讽。</p>
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.18">v0.20.18　自愿使用统计 <svg><use href="#link"/></svg></a></h3>
-      <p>新增「使用统计」，默认关闭。愿意帮助改进复盘功能时，可在客户端右下角查看详情并开启，随时可以关闭。战斗日志仍在本机分析。</p>
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.17">v0.20.17　团长摘要与变化追踪 <svg><use href="#link"/></svg></a></h3>
-      <p>对照近几把的减员、防护、打断和转火，点数字回看具体事件。死亡分析增加个人自保和同期治疗记录。</p>
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.5">v0.20.5　换坦衔接与团长复盘 <svg><use href="#link"/></svg></a></h3>
-      <p>逐轮核对嘲讽和接手首刀，回看深穴八场首领战。汇总近五把反复出现的问题，导出匿名团长复盘图。</p>
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.4">v0.20.4　黑龙复盘与个人提升 <svg><use href="#link"/></svg></a></h3>
-      <p>逐轮核对吐息与火球术。转火、位移等可能影响续期的片段单独列为「待核对」。</p>
-      <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.0">v0.20.0　连续减员与波次复盘 <svg><use href="#link"/></svg></a></h3>
-      <p>从首次连续减员回看关键事件，按波次比较转火。分享版支持在客户端内检查更新。</p>
-    </section>
-    <a class="inline" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases">所有正式版本 <svg><use href="#link"/></svg></a>
   </dialog>
   <dialog id="support" aria-labelledby="support-title">
     <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>

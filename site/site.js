@@ -84,7 +84,7 @@
   const stage = byId('preview'), shot = byId('shot'), play = byId('play');
   const progress = document.createElement('em');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const duration = 6500;
+  const duration = 4000;
   let current = 0, paused = motion.matches, visible = false, timer, animation;
   const currentKey = () => topics[current].dataset.case;
   const original = file => 'images/raid/' + file + '.png';
@@ -93,7 +93,7 @@
   function schedule() {
     clearTimeout(timer);
     animation?.cancel();
-    const active = visible && !paused && !document.hidden && !document.querySelector('dialog[open]')
+    const active = visible && !byId('cases').hidden && !paused && !document.hidden && !document.querySelector('dialog[open]')
       && !stage.matches('.pending:not(.failed)');
     byId('case-content').setAttribute('aria-live', paused ? 'polite' : 'off');
     play.title = paused ? '继续轮播' : '暂停轮播';
@@ -105,7 +105,9 @@
   }
   function positionShot() {
     const {view:[x,y,w], mark:[a,b,c,d]} = slides[currentKey()];
-    const px = n => (stage.clientWidth / w * n) + 'px';
+    const width = stage.clientWidth;
+    if (!width) return;
+    const px = n => (width / w * n) + 'px';
     Object.assign(shot.style, {width:px(700), left:px(-x), top:px(-y)});
     Object.assign(byId('focus-box').style, {left:px(a-x), top:px(b-y), width:px(c), height:px(d)});
   }
@@ -243,19 +245,40 @@
     if (!formats.hidden) { toggle(formats, formatButton, false); formatButton.focus() }
     if (nav.classList.contains('open')) { toggle(nav, menuButton, false); menuButton.focus() }
   });
-  const sections = Array.from(nav.querySelectorAll('a[href^="#"]'));
-  function currentSection() {
-    const last = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-    let current = sections[0];
-    sections.forEach(a => {
-      a.removeAttribute('aria-current');
-      if (last || document.querySelector(a.hash).getBoundingClientRect().top <= 115) current = a;
-    });
-    current.setAttribute('aria-current', 'location');
+  // Keep a native link and browser history for each page. Switching away only
+  // suspends the timer, so returning preserves the current case and pause state.
+  const pages = Array.from(document.querySelectorAll('#main > section'));
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  document.querySelector('.skip').onclick = event => {
+    event.preventDefault();
+    const page = pages.find(el => !el.hidden);
+    page.tabIndex = -1;
+    page.focus();
+  };
+  function route(focus) {
+    const hash = location.hash;
+    const page = pages.find(el => hash === '#' + el.id)
+      || (hash === '#releases' ? byId('updates') : byId('cases'));
+    for (const el of pages) el.hidden = el !== page;
+    document.documentElement.classList.add('routed');
+    for (const link of links) {
+      if (link.hash === (page.id === 'cases' ? '#home' : '#' + page.id)) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    toggle(nav, menuButton, false);
+    toggle(formats, formatButton, false);
+    if (focus) {
+      document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
+      page.tabIndex = -1;
+      page.focus({preventScroll:true});
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+    if (page.id === 'cases') {
+      positionShot();
+      linkedCase();
+    }
+    schedule();
   }
-  window.addEventListener('scroll', currentSection, {passive: true});
-  window.addEventListener('resize', currentSection);
-  currentSection();
 
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.querySelector('.dismiss').onclick = () => dialog.close();
@@ -303,8 +326,8 @@
     link.onclick = e => openImage(e, link, link.id === 'demo' ? '演示数据 · 青岚阵亡前 10 秒' : shot.alt);
   }
   show(0);
-  linkedCase();
-  window.addEventListener('hashchange', linkedCase);
+  route(false);
+  window.addEventListener('hashchange', () => route(true));
 
   const site = location.protocol === 'https:' ? location.href.split(/[?#]/)[0] : repo;
   const copy = {
