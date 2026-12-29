@@ -74,7 +74,7 @@
     if (target.closest('#answers')) {
       const topic = document.querySelector('[data-case][aria-pressed=true]').dataset.case;
       // The existing statistics service only accepts the original five topics.
-      if (topic !== 'ranks' && !answered.has(topic)) {answered.add(topic);record('case_'+topic)}
+      if (['thorns','death','guard','replay','practice'].includes(topic) && !answered.has(topic)) {answered.add(topic);record('case_'+topic)}
     } else if (['portable','zip'].includes(target.id)) record('zip');
     else if (target.id==='msi') record('msi');
     else if (target.dataset.copy==='download') record('download_link');

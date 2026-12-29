@@ -6,7 +6,17 @@
   const guide = repo + '/blob/main/guide.md#';
   document.documentElement.classList.add('enhanced');
 
-  // Each question uses only the public, anonymized images from the project atlas.
+  // Only the product name is localized. The guide and feature labels remain Chinese.
+  const fullName = /^zh(?:-|$)/i.test(navigator.language || document.documentElement.lang) ? '火眼金睛' : 'Golden Gaze';
+  const brand = 'GG · ' + fullName;
+  document.querySelectorAll('[data-full-name]').forEach(el => { el.textContent = fullName });
+  document.querySelectorAll('.brand').forEach(el => { el.title = brand; el.setAttribute('aria-label', brand) });
+  document.title = document.title.replace('GG · 火眼金睛', brand);
+  for (const meta of document.querySelectorAll('meta[property="og:title"],meta[name="description"]')) {
+    meta.content = meta.content.replace('GG · 火眼金睛', brand);
+  }
+
+  // Each question uses only data from the anonymized screenshots below.
   const dragon = '奥妮克希亚的巢穴';
   const cases = {
     ranks: {
@@ -54,14 +64,32 @@
       section: '走位回放',
       images: [['replay', '走位轨迹', '第一轮吐息前的队伍站位'], ['casttracks', '施法时间轴', '吐息前后的施法时间轴']]
     },
+    prep: {
+      name: '荒野之王 · 增益检查',
+      question: '队员 05 的开场快照里没有合剂，打完这场能怎么判断？',
+      choices: ['全程没用', '战中补上了', '开场就有'], answer: 1,
+      fact: '00:14.690 获得了超级能量合剂。',
+      detail: '「增益检查」里的「补」代表开场缺、战中获得。「掉」代表曾经有、后来消失。选中队员看用药时间和增益变化。如果开场快照不全，未知或待核的项目不能判为缺失。',
+      section: '增益检查',
+      images: [['king-buffs','全团快照','荒野之王开场食物、合剂和祝福'], ['king-potions','队员 05','萨满战中补合剂和三次用药的时间']]
+    },
+    review: {
+      name: '荒野之王 · 第 6 把第 10 波',
+      question: '第 10 波精灵凝视队员 09，召唤后多久才有人打出第一下伤害？',
+      choices: ['3.024 秒', '7.280 秒', '8.973 秒'], answer: 1,
+      fact: '队员 02 用暗言术：痛打出首击。',
+      detail: '在「复盘要点」点荒野之灵，再看「本波排行」。召唤后 8.973 秒精灵引爆，4 人受伤、1 人阵亡。凝视只表明它当时盯着谁，还要回看风筝路线和转火分工。',
+      section: '排查灭团',
+      images: [['king-review','两把对比','荒野之王第 5 把与第 6 把的精灵引爆、致命次数'], ['king-spirits','第 10 波','精灵凝视、首击与引爆记录']]
+    },
     practice: {
-      name: '奥妮克希亚的巢穴 · 潜行者',
-      question: '切割断了两次，哪一段更值得先看终结技的选择？',
-      choices: ['74.9 秒的空档', '15.9 秒的空档'], answer: 1,
-      fact: '先查 15.9 秒的那一段。',
-      detail: '这段时间用了两次刺骨，可以检查连击点和能量。另一次空档更长，但期间打过黑龙和雏龙，需要先核对转火分工。',
+      name: '荒野之王 · 敏锐潜行者',
+      question: '第 4 把的割裂覆盖率升到 93%。03:06 那段中断，还值得回看吗？',
+      choices: ['值得，仍有攻击记录', '不用看，已经超过 90%'], answer: 0,
+      fact: '割裂中断了 6.8 秒，期间还有 16 次攻击。',
+      detail: '在「提升建议」选队员 18，回看 03:06.664 附近的走位与技能顺序。两把只比较共同存活时段。机制、转火和资源都会影响续割裂的时机，先确认当时有没有机会补。',
       section: '提升建议',
-      images: [['context', '切割空档', '两段切割空档的不同判断条件'], ['whelps', '雏龙伤害', '55 只雏龙的合并伤害']]
+      images: [['king-rogue','查看队员 18 的建议和两把对比','潜行者割裂中断、专精建议与共同存活时段对比']]
     }
   };
 
@@ -87,6 +115,9 @@
   const duration = 4000;
   let current = 0, paused = motion.matches, visible = false, timer, animation;
   const currentKey = () => topics[current].dataset.case;
+  const step = byId('case-step');
+  let expanded = false;
+  const currentSlide = () => expanded ? slides[currentKey()].more : slides[currentKey()];
   const original = file => 'images/raid/' + file + '.png';
 
   // Do not advance while someone is reading a dialog, away from the tab, or waiting for an image.
@@ -104,7 +135,9 @@
     timer = setTimeout(() => show(current + 1), duration);
   }
   function positionShot() {
-    const {view:[x,y,w], mark:[a,b,c,d]} = slides[currentKey()];
+    const slide = currentSlide();
+    if (slide.compare) return;
+    const {view:[x,y,w], mark:[a,b,c,d]} = slide;
     const width = stage.clientWidth;
     if (!width) return;
     const px = n => (width / w * n) + 'px';
@@ -119,9 +152,13 @@
   }
   shot.onload = shot.onerror = loadComplete;
   new ResizeObserver(positionShot).observe(stage);
-  function show(n) {
+  function show(n, drill = false) {
     current = (n + topics.length) % topics.length;
-    const key = currentKey(), item = slides[key];
+    const key = currentKey();
+    expanded = drill && !!slides[key].more;
+    const item = currentSlide();
+    step.hidden = !item.action;
+    step.textContent = item.action || '';
     topics.forEach((button,i) => button.setAttribute('aria-pressed', String(i === current)));
     topics[current].append(progress);
     byId('number').textContent = String(current+1).padStart(2,'0') + ' / ' + String(topics.length).padStart(2,'0');
@@ -132,6 +169,7 @@
     byId('detail').textContent = item.detail;
     byId('frame').textContent = item.caption;
     byId('case-link').href = guide + cases[key].section;
+    stage.classList.toggle('compare', !!item.compare);
     stage.classList.toggle('map', !item.rows.length);
     stage.classList.remove('failed');
     stage.classList.add('pending');
@@ -147,7 +185,8 @@
     }));
     byId('full-shot').href = stage.href = original(item.file);
     shot.alt = item.caption;
-    stage.setAttribute('aria-label', item.caption + '，放大实战截图');
+    stage.querySelector('.excerpt').setAttribute('aria-hidden','true');
+    stage.setAttribute('aria-label', item.caption + '，' + item.rows.join('。').replaceAll('|','，') + '。放大实战截图');
     shot.src = stage.href;
     positionShot();
     if (!motion.matches) {
@@ -157,10 +196,11 @@
     if (shot.complete) loadComplete();
     else schedule();
   }
-  function choose(index) {
+  function choose(index, drill = false) {
     paused = true;
-    show(index);
+    show(index, drill);
   }
+  step.onclick = () => choose(current, !expanded);
   topics.forEach((button,i) => button.onclick = () => choose(i));
   byId('prev').onclick = () => choose(current-1);
   byId('next').onclick = () => choose(current+1);
@@ -220,11 +260,11 @@
   }
   byId('another').onclick = () => { choose(current+1); quiz(); byId('answers').firstChild.focus() };
   function linkedCase() {
-    const match = location.hash.match(/^#(case|quiz)-([a-z]+)$/);
+    const match = location.hash.match(/^#(case|quiz)-([a-z]+)(-detail)?$/);
     const index = match ? topics.findIndex(t => t.dataset.case === match[2]) : -1;
     if (index < 0) return;
-    choose(index);
-    byId('cases').scrollIntoView({behavior:'instant'});
+    choose(index, !!match[3]);
+    document.querySelector('.viewer').scrollIntoView({behavior:'instant', block:'center'});
     if (match[1] === 'quiz') byId('quiz').click();
   }
   const nav = byId('nav'), formats = byId('formats');
@@ -333,13 +373,13 @@
   const copy = {
     command: ['/combatlog', '已复制 /combatlog'],
     download: [latest, '下载地址已复制，发到电脑上打开即可'],
-    share: ['「火眼金睛」可以复盘魔兽世界国服无限服的战斗，回看倒地前 10 秒，逐波查转火，对比全部首领战和仅击杀的 DPS。日志在本机分析，没日志也能用内置演示试一次。' + site, '分享文案已复制']
+    share: ['「' + brand + '」可以复盘魔兽世界国服无限服的战斗。查开场增益，对比灭团和击杀时同一波的转火，再按专精回看自己的技能顺序。日志在本机分析，没日志也能用内置演示试一次。' + site, '分享文案已复制']
   };
   function challenge() {
     const key = currentKey();
     const item = cases[key];
     const link = site === repo ? repo : site + '#quiz-' + key;
-    return [item.name + '｜' + item.question + '\n' + item.choices.join(' / ') + '\n火眼金睛 · 无限服实战复盘 ' + link, '题目已复制，粘贴到团群就能分享'];
+    return [item.name + '｜' + item.question + '\n' + item.choices.join(' / ') + '\n' + brand + ' · 无限服实战复盘 ' + link, '题目已复制，粘贴到团群就能分享'];
   }
   let toastTimer;
   document.querySelectorAll('[data-copy]').forEach(button => {

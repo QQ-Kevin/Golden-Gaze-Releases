@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1e">
-  <title>火眼金睛 · 魔兽世界国服无限服战斗日志复盘工具</title>
-  <meta name="description" content="火眼金睛是《魔兽世界》国服无限服的免费团本复盘工具。回放灭团前的站位，核对转火、打断和关键治疗，对比全部首领战和仅击杀的 DPS。Windows 本地分析，战斗日志无需上传。">
-  <meta property="og:title" content="火眼金睛 · 魔兽世界国服无限服战斗复盘">
-  <meta property="og:description" content="这把怎么灭的？下把怎么打？回放灭团前的站位，逐波查转火。关键读条是谁打断的，队友残血时是谁抬了一口，都能回看。日志无需上传。">
+  <title>GG · 火眼金睛 · 魔兽世界国服无限服战斗日志复盘工具</title>
+  <meta name="description" content="GG · 火眼金睛是《魔兽世界》国服无限服的免费团本复盘工具。查开场增益，对比灭团和击杀时的转火，按专精回看技能顺序。还能回放走位，对比全部首领与仅击杀的 DPS。Windows 本地分析，战斗日志无需上传。">
+  <meta property="og:title" content="GG · 火眼金睛 · 魔兽世界国服无限服战斗复盘">
+  <meta property="og:description" content="这把怎么灭的？下把怎么打？开场少了什么增益，哪波转火慢了，爆发前还差哪个技能？跟着匿名实战看记录。日志无需上传。">
   <meta property="og:image" content="https://raw.githubusercontent.com/QQ-Kevin/Golden-Gaze-Releases/main/images/golden-gaze-hero.png">
   <link rel="icon" href="site/monkey.svg" type="image/svg+xml">
   <link rel="preload" href="images/golden-gaze-hero.png" as="image">
-  <link rel="stylesheet" href="site/style.css?v=raid-3">
-  <script src="site/usage.js?v=promo-2" defer></script>
-  <script src="site/tours.js?v=promo-2" defer></script>
-  <script src="site/site.js?v=promo-2" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=gg-2">
+  <script src="site/usage.js?v=gg-2" defer></script>
+  <script src="site/tours.js?v=gg-2" defer></script>
+  <script src="site/site.js?v=gg-2" defer></script>
 </head>
 <body id="home">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -39,7 +39,7 @@
   <a class="skip" href="#main">跳到正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#home"><img src="site/monkey.svg" width="45" height="45" alt="">火眼金睛</a>
+      <a class="brand" href="#home"><img src="site/monkey.svg" width="45" height="45" alt=""><strong>GG</strong><span data-full-name>火眼金睛</span></a>
       <nav id="nav" aria-label="主导航">
         <a href="#home" aria-current="page">实战复盘</a>
         <a href="#start">使用指南</a>
@@ -65,7 +65,8 @@
   <main id="main">
     <section class="wrap showcase" id="cases" aria-label="实战复盘" aria-roledescription="轮播">
       <div class="intro">
-        <img class="promo" src="images/golden-gaze-hero.png" width="2172" height="724" alt="魔兽世界国服无限服 · 火眼金睛。谁在摸鱼？谁在救场？团队复盘、机制分析、个人提升" fetchpriority="high">
+        <img class="promo" src="images/golden-gaze-hero.png" width="2172" height="724" alt="魔兽世界国服无限服 · GG 战斗复盘，谁在摸鱼？谁在救场？" fetchpriority="high">
+        <div class="promo-title" aria-hidden="true"><span>魔兽世界 · 无限服</span><strong>GG</strong><span data-full-name>火眼金睛</span></div>
         <div class="intro-text">
           <p class="kicker">《魔兽世界》国服无限服　·　团本复盘</p>
           <h1>这把怎么灭的？<span>下把怎么打？</span></h1>
@@ -80,18 +81,19 @@
       <div class="viewer">
         <div class="stage" id="case-content" aria-live="off" aria-atomic="true">
           <div class="copy">
-            <div class="eyebrow"><span id="number">01 / 06</span><span id="area">海加尔峰 · 19 场首领战</span></div>
-            <h2 id="headline">只看击杀，谁进了前五？</h2>
-            <div class="stat" id="stat"><span>471.8</span> <i>→</i> 528.4 <small>DPS</small></div>
-            <p id="detail">队员 12 在全部首领战排第 6。只看 9 场击杀，他超过了同为战士的队员 15，升到第 5。</p>
+            <div class="eyebrow"><span id="number">01 / 08</span><span id="area">海山尾王 · 荒野之王</span></div>
+            <h2 id="headline">被小精灵炸倒了几次？</h2>
+            <div class="stat" id="stat"><span>7</span> <i>→</i> 1 <small>次阵亡</small></div>
+            <p id="detail">第 5 把灭团，6 只精灵引爆。第 6 把击杀，只有 2 只引爆。唯一一次被炸倒，发生在第 10 波。</p>
+            <button id="case-step" aria-controls="case-content" hidden></button>
           </div>
           <div class="preview">
             <div class="credits">
-              <b id="frame">仅击杀 · 9 场伤害榜</b>
-              <a id="full-shot" href="images/raid/boss-kills.png">查看原图 ↗</a>
+              <b id="frame">复盘要点 · 两把对比</b>
+              <a id="full-shot" href="images/raid/king-review.png">查看原图 ↗</a>
             </div>
-            <a class="shot" id="preview" href="images/raid/boss-kills.png" aria-label="放大实战截图">
-              <img id="shot" src="images/raid/boss-kills.png" alt="海加尔峰仅击杀 9 场的伤害排名">
+            <a class="shot" id="preview" href="images/raid/king-review.png" aria-label="放大实战截图">
+              <img id="shot" src="images/raid/king-review.png" alt="荒野之王第 5 把和第 6 把的精灵引爆记录">
               <span id="focus-box" aria-hidden="true"></span>
               <span class="excerpt"></span>
             </a>
@@ -99,12 +101,14 @@
         </div>
         <div class="controls">
           <div id="pages" role="group" aria-label="选择主题并暂停">
-            <button data-case="ranks" aria-pressed="true" aria-controls="case-content">首领 DPS</button>
+            <button data-case="review" aria-pressed="true" aria-controls="case-content">复盘要点</button>
+            <button data-case="ranks" aria-pressed="false" aria-controls="case-content">首领 DPS</button>
+            <button data-case="prep" aria-pressed="false" aria-controls="case-content">增益检查</button>
+            <button data-case="practice" aria-pressed="false" aria-controls="case-content">个人提升</button>
             <button data-case="thorns" aria-pressed="false" aria-controls="case-content">召唤转火</button>
             <button data-case="death" aria-pressed="false" aria-controls="case-content">死亡分析</button>
             <button data-case="guard" aria-pressed="false" aria-controls="case-content">坦克防护</button>
             <button data-case="replay" aria-pressed="false" aria-controls="case-content">走位回放</button>
-            <button data-case="practice" aria-pressed="false" aria-controls="case-content">个人提升</button>
           </div>
           <div class="btns">
             <button id="prev" aria-label="上一例"><svg viewBox="0 0 20 20"><path d="m13 4-6 6 6 6"/></svg></button>
@@ -117,7 +121,7 @@
         <span>海加尔峰与奥妮克希亚的匿名实战记录<span class="hint">　·　点选主题后暂停，按播放键继续。</span></span>
         <div>
           <button id="quiz" data-dialog="challenge">实战答题</button>
-          <a id="case-link" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#对比与汇总">操作步骤 ↗</a>
+          <a id="case-link" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#排查灭团">操作步骤 ↗</a>
           <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/raid.md">完整实战图册 ↗</a>
         </div>
       </div>
@@ -177,9 +181,9 @@
   </main>
   <footer>
     <div class="wrap">
-      <a class="brand" href="#home"><img src="site/monkey.svg" width="36" height="36" alt="">火眼金睛</a>
+      <a class="brand" href="#home"><img src="site/monkey.svg" width="36" height="36" alt=""><strong>GG</strong><span data-full-name>火眼金睛</span></a>
       <div><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">下载最新版</a><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">问题反馈</a><button data-dialog="support">支持项目</button><button data-copy="share">分享给队友 <svg><use href="#copy"/></svg></button><button id="stats-options" hidden>统计偏好</button></div>
-      <p>Golden Gaze · 玩家独立开发的免费复盘工具，与暴雪娱乐及游戏运营方无隶属关系。</p>
+      <p>GG · 玩家独立开发的免费复盘工具，与暴雪娱乐及游戏运营方无隶属关系。</p>
     </div>
   </footer>
   <aside id="stats-notice" aria-label="可选使用统计" hidden>
@@ -192,15 +196,15 @@
     <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
     <h2 id="stats-title">官网统计偏好</h2>
     <p id="stats-state"></p>
-    <p>同意后，浏览器会保存一个随机标识。火眼金睛通过 Cloudflare 接收这个标识、预设渠道类别和访问、案例答题、下载、支持、反馈、分享等操作次数，用来改进网站。不收集答案、完整网址、来源网址、战斗日志或游戏身份。</p>
+    <p>同意后，浏览器会保存一个随机标识。GG 通过 Cloudflare 接收这个标识、预设渠道类别和访问、案例答题、下载、支持、反馈、分享等操作次数，用来改进网站。不收集答案、完整网址、来源网址、战斗日志或游戏身份。</p>
     <p>按天汇总保存 90 天，首次参与日期保留至连续 90 天不活跃。关闭后清除本地标识并停止发送，已有统计按原期限清理。此选择仅用于官网，不影响下载与复盘。</p>
     <div><button data-consent="no">关闭统计</button><button data-consent="yes">开启统计</button></div>
   </dialog>
   <dialog id="support" aria-labelledby="support-title">
     <button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
     <img src="site/monkey.svg" width="64" height="64" alt="">
-    <h2 id="support-title">支持火眼金睛</h2>
-    <p>如果这次复盘帮大家找到了原因，欢迎把火眼金睛分享给下一位开团的朋友。</p>
+    <h2 id="support-title">支持 GG</h2>
+    <p>如果这次复盘帮大家找到了原因，欢迎把 GG 分享给下一位开团的朋友。</p>
     <button class="main-button" data-copy="share"><svg><use href="#copy"/></svg>复制分享文案</button>
     <h3>一起改进复盘体验</h3>
     <p>遇到问题，请在 GitHub 留下版本号、操作步骤和看到的现象。请勿上传原始日志、角色名或个人信息。</p>
