@@ -8,7 +8,16 @@
 
 <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><img width="100%" src="images/golden-gaze-hero.png" alt="GG · 火眼金睛 · 谁在摸鱼？谁在救场？点击查看八个匿名实战案例"></a>
 
-[**▶ 看八个实战案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
+<a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github">
+  <picture>
+    <source media="(max-width: 570px) and (prefers-reduced-motion: reduce)" srcset="images/recap-review-mobile.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="images/recap-review.png">
+    <source media="(max-width: 570px)" srcset="images/recap-tour-mobile.gif">
+    <img width="100%" src="images/recap-tour.gif" alt="GG 匿名实战轮播 · 荒野之王小精灵引爆复盘、首领 DPS、开场增益检查和潜行者割裂覆盖对比。点击进入官网切换案例">
+  </picture>
+</a>
+
+[**▶ 在官网切换全部 8 组案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
 
 **[v0.20.31](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.31)**　首领战、仅击杀、灭团，选好范围就能对比。日志在本机分析，**无需上传**。
 
@@ -18,9 +27,12 @@
 
 **队员**　转火、打断、救场，你的贡献看得见。选中自己，还能对比两把的技能覆盖，回看值得练习的几秒。
 
-### 海山尾王 · 荒野之王
+### 实战案例与操作明细
 
 [**复盘要点**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-review)　·　[**增益检查**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-prep)　·　[**个人提升**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-practice)　·　[**首领 DPS**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-ranks)
+
+<details>
+<summary><strong>复盘要点</strong>　海山尾王荒野之王，第 10 波小精灵盯上了谁？</summary>
 
 <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#case-review-detail">
   <picture>
@@ -30,6 +42,8 @@
 </a>
 
 第 10 波，精灵盯上队员 09。召唤后 **7.280 秒**，队员 02 打出首击。**8.973 秒** 时精灵引爆，4 人受伤、1 人阵亡。[查看这一波的凝视、转火与引爆记录](images/raid/king-spirits.png)　·　[两把复盘原图](images/raid/king-review.png)
+
+</details>
 
 <details>
 <summary><strong>增益检查</strong>　谁的合剂掉了？谁在开打后才补上？</summary>
