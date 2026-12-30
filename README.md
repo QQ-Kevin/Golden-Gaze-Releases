@@ -19,7 +19,7 @@
 
 [**▶ 在官网切换全部 8 组案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
 
-**[v0.20.34](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.34)**　[整晚复盘](guide.md#整晚复盘)能查哪一波小精灵反复引爆、荆棘致命前谁在转火。选中队员，对比最近两把的技能空档，点开「下一把」建议回看当时的操作。日志在本机分析，**无需上传**。
+**[v0.20.35](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.35)**　打开[装备与附魔](guide.md#装备与附魔)，查看开场装备、常驻附魔和武器油。鼠标停在装备行可查属性、特效和随机词缀。完整击杀后，还能和同场同专精队友对比起手。日志在本机分析，**无需上传**。
 
 ## 这把怎么灭的？下把怎么打？
 
