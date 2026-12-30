@@ -19,7 +19,7 @@
 
 [**▶ 在官网切换全部 8 组案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
 
-**[v0.20.33](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.33)**　[漏断分析](guide.md#排查灭团)逐场核对关键读条和宁静回血。[提升建议](guide.md#提升建议)回看触发后的施法顺序，对照同专精的起手和技能频率。日志在本机分析，**无需上传**。
+**[v0.20.34](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.34)**　[整晚复盘](guide.md#整晚复盘)能查哪一波小精灵反复引爆、荆棘致命前谁在转火。选中队员，对比最近两把的技能空档，点开「下一把」建议回看当时的操作。日志在本机分析，**无需上传**。
 
 ## 这把怎么灭的？下把怎么打？
 

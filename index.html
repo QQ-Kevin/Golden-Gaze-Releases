@@ -49,13 +49,13 @@
       <div class="tools">
         <a class="github" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases" aria-label="GitHub 项目主页"><svg><use href="#github"/></svg><span>GitHub</span></a>
         <div class="download">
-          <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.33/GoldenGaze-v0.20.33-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
+          <a id="portable" class="main-button" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.34/GoldenGaze-v0.20.34-win-x64-portable.zip" aria-label="免费下载 Windows 免安装版 ZIP"><svg><use href="#windows"/></svg>免费下载</a>
           <button class="main-button phone" data-copy="download"><svg><use href="#copy"/></svg>复制下载链接</button>
           <button id="options" aria-label="选择下载版本" aria-expanded="false" aria-controls="formats"><svg><use href="#angle"/></svg></button>
           <div class="flyout" id="formats" hidden>
-            <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.33/GoldenGaze-v0.20.33-win-x64-portable.zip"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
-            <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.33/GoldenGaze-v0.20.33-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
-            <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.33/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
+            <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.34/GoldenGaze-v0.20.34-win-x64-portable.zip"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
+            <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.34/GoldenGaze-v0.20.34-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
+            <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.34/SHA256.txt">查看 SHA-256 校验值 <svg><use href="#link"/></svg></a>
           </div>
         </div>
         <button id="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg><use href="#menu"/></svg></button>
@@ -73,7 +73,7 @@
           <p class="benefit"><strong>团长</strong>逐波查转火，回放灭团前的站位</p>
           <p class="benefit"><strong>队员</strong>转火、打断、救场，你的贡献看得见</p>
           <div class="build-info">
-            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.33</a>
+            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.34</a>
             <span>Windows x64</span><span>本地分析，日志无需上传</span>
           </div>
         </div>
@@ -142,7 +142,7 @@
     <section class="wrap section faq" id="faq" aria-label="常见问题">
       <div><h2>常见问题</h2><a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/issues">反馈问题 <svg><use href="#link"/></svg></a></div>
       <div>
-        <details><summary>战斗日志会上传吗？</summary><p>日志只在本机分析，断网也能复盘。检查更新时会访问 GitHub。客户端右下角的「使用统计」默认关闭，只有你主动开启后才会发送随机标识、版本、功能使用次数与时长、导入导出结果和错误类别等数据。统计不含日志、角色名或文件路径，随时可以关闭。官网统计单独选择。</p></details>
+        <details><summary>战斗日志会上传吗？</summary><p>日志只在本机分析，断网也能复盘。检查更新时会访问 GitHub。客户端右下角的「使用统计」默认关闭，可以选择「仅报次数」或「详细统计」。仅报次数会汇总版本、功能使用次数和错误类别等，不发送用户标识或时长。详细统计另含随机标识和前台时长。统计不含日志、角色名或文件路径，随时可以关闭。官网统计单独选择。</p></details>
         <details><summary>该选免安装版还是安装版？</summary><p>想先试用就选 ZIP，需要桌面和开始菜单入口就选 MSI。两种都适用于 Windows x64，自带运行库。GitHub 的 Source code 压缩包里没有客户端。</p></details>
         <details><summary>下载后提示“未知发布者”怎么办？</summary><p>目前客户端的更新清单带独立签名，程序包本身没有 Windows 发布者签名。请先核实下载来源，并对照同版本的 SHA256.txt 检查文件。校验不符时停止安装。<a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#安装与更新">查看校验步骤</a></p></details>
         <details><summary>为什么找不到上一场战斗？</summary><p>无限服的日志通常保存在 <code>World of Warcraft\_forever_\Logs\</code>，按修改时间找开团当晚的文件。<code>/combatlog</code> 是开关，重复输入会停止记录。没有记录的战斗无法补录，可以先用演示数据试用。</p></details>
@@ -156,6 +156,8 @@
         <a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases">所有正式版本 <svg><use href="#link"/></svg></a>
       </div>
       <div id="releases">
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.34">v0.20.34　整晚复盘与个人成绩单 <svg><use href="#link"/></svg></a></h3>
+        <p>哪一波小精灵反复引爆？这把的技能空档比上把短了多少？在团队排名点「整晚复盘」查波次，选队员看「下一把」建议，点开对照两把的原始事件。实时跟读保留手选场次，从本版起整包下载中断后也能重试续传。</p>
         <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.33">v0.20.33　关键读条与专精技能优先级 <svg><use href="#link"/></svg></a></h3>
         <p>漏断分析按每一把核对关键读条。荆棘议会的宁静被打断后，可查看打断延迟和随后 10 秒内的有效回血。在「提升建议」逐次回看技能触发后的操作，有匹配样本时还能对照 WCL 同专精玩家的起手和技能频率。</p>
         <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.31">v0.20.31　个人提升建议与全团增益检查 <svg><use href="#link"/></svg></a></h3>
