@@ -19,7 +19,7 @@
 
 [**▶ 在官网切换全部 8 组案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
 
-**[v0.20.36](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.36)**　打开[装备与附魔](guide.md#装备与附魔)，把鼠标停在装备上，查看主属性、特效和附魔。按住 **Shift** 核对装等、命中和爆击的原始数值及附魔编号。日志在本机分析，**无需上传**。
+**[v0.20.37](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.37)**　未选择过[使用统计](guide.md#可选使用统计)时，客户端默认仅报次数，不发送用户标识或时长。已关闭的保持关闭。点右下角「使用统计」可随时更改。战斗日志只在本机分析。
 
 ## 这把怎么灭的？下把怎么打？
 
