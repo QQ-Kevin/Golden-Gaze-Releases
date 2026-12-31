@@ -372,7 +372,7 @@
   const site = location.protocol === 'https:' ? location.href.split(/[?#]/)[0] : repo;
   const copy = {
     command: ['/combatlog', '已复制 /combatlog'],
-    download: [latest, '下载地址已复制，发到电脑上打开即可'],
+    download: [byId('online').href, '下载地址已复制，发到电脑上打开即可'],
     share: ['「' + brand + '」可以复盘魔兽世界国服无限服的战斗。查开场增益，对比灭团和击杀时同一波的转火，再按专精回看自己的技能顺序。日志在本机分析，没日志也能用内置演示试一次。' + site, '分享文案已复制']
   };
   function challenge() {
@@ -407,7 +407,6 @@
   });
 
   // Offline preview and rate-limited browsers keep the tested release in index.html.
-  byId('zip').href = byId('portable').href;
   async function checkRelease() {
     const response = await fetch('https://api.github.com/repos/QQ-Kevin/Golden-Gaze-Releases/releases/latest',
       {credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(4500)});
@@ -418,10 +417,23 @@
     const prefix = repo + '/releases/download/' + tag + '/';
     const file = 'GoldenGaze-' + tag + '-win-x64-';
     const targets = {zip:file + 'portable.zip', msi:file + 'setup.msi', sha:'SHA256.txt'};
-    if (![...Object.values(targets), 'SHA256.sig'].every(name =>
-      release.assets.some(asset => asset.browser_download_url === prefix + name && asset.size > 0))) return;
+    const ready = name => release.assets.some(asset => asset.browser_download_url === prefix + name &&
+      asset.name === name && asset.state === 'uploaded' && asset.size > 0);
+    if (![...Object.values(targets), 'SHA256.sig'].every(ready)) return;
     for (const [id, name] of Object.entries(targets)) byId(id).href = prefix + name;
-    byId('portable').href = byId('zip').href;
+    const main = byId('portable'), online = byId('online');
+    if ([file+'online.exe', file+'online.zip', 'GoldenGaze-online-10.feed', 'SHA256-online.txt'].every(ready)) {
+      main.href = online.href = prefix + file + 'online.exe';
+      byId('online-sha').href = prefix + 'SHA256-online.txt';
+      copy.download[0] = online.href;
+    } else {
+      online.hidden = byId('online-sha').hidden = true;
+      main.href = byId('zip').href;
+      main.lastChild.textContent = '下载免安装版';
+      main.setAttribute('aria-label','下载 Windows x64 免安装版 ZIP');
+      delete main.dataset.online;
+      copy.download[0] = latest;
+    }
     byId('version').textContent = tag;
     const link = document.createElement('a'), heading = document.createElement('h3');
     link.href = repo + '/releases/tag/' + tag;

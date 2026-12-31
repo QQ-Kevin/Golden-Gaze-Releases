@@ -3,7 +3,7 @@
 <p align="center"><strong>《魔兽世界》国服无限服战斗复盘</strong>　·　Windows x64</p>
 
 <p align="center">
-  <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><strong>🌐 访问官网</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest"><strong>下载最新版</strong></a> · <a href="guide.md">图文指南</a>
+  <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><strong>🌐 访问官网</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.38/GoldenGaze-v0.20.38-win-x64-online.exe"><strong>下载 EXE · 约 2 MB</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">完整 ZIP / MSI</a> · <a href="guide.md">图文指南</a>
 </p>
 
 <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><img width="100%" src="images/golden-gaze-hero.png" alt="GG · 火眼金睛 · 谁在摸鱼？谁在救场？点击查看八个匿名实战案例"></a>
@@ -19,7 +19,7 @@
 
 [**▶ 在官网切换全部 8 组案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
 
-**[v0.20.37](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.37)**　未选择过[使用统计](guide.md#可选使用统计)时，客户端默认仅报次数，不发送用户标识或时长。已关闭的保持关闭。点右下角「使用统计」可随时更改。战斗日志只在本机分析。
+**[v0.20.38](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.38)**　双击 EXE 或把战斗日志拖到上面即可打开。首次启动缺少兼容的 .NET 10 桌面运行库时，会从微软下载约 76 MB。准备完成后可离线复盘，更新后仍用原来的 EXE。
 
 ## 这把怎么灭的？下把怎么打？
 
@@ -115,12 +115,12 @@
 <details>
 <summary><strong>第一次使用</strong>　从下载到导入日志</summary>
 
-1. **打开客户端。** 在[下载页](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)选择免安装版 `portable.zip`，完整解压后双击 `火眼金睛.exe`。也可选安装版 `setup.msi`，两种都自带运行库。
+1. **打开客户端。** 在[下载页](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest)选择 `-online.exe`，双击打开。离线使用可选自带运行库的免安装版 `portable.zip` 或安装版 `setup.msi`。[查看安装与校验说明](guide.md#安装与更新)。
 2. **先试一把。** 点「演示数据」，选「奥妮克希亚」第 2 把，再点伤害榜的「青岚」。下方能看到寒冰箭占 **69.5%**。在曲线上拖选几秒，右键恢复整场。
 3. **复盘自己的团。** [开启战斗日志](guide.md#记录与打开日志)后，把 `Logs` 里的 `WoWCombatLog*.txt` 拖入窗口。先选战斗范围，再看排名或复盘。按 **Ctrl+G** 重选范围，单场按 **Ctrl+K** 搜索功能。
 4. **边打边看。** 点「实时跟读」选游戏的 `Logs` 目录，新建日志也能跟上。翻看旧战斗时，点「跟读有更新」再选「回到最新战斗并自动跟读」。
 
-从 v0.20.0 起，点右下角版本号可[检查更新](guide.md#安装与更新)，有匹配的增量包时会优先下载。从 v0.20.37 起，[使用统计](guide.md#可选使用统计)默认仅报次数，保留已保存的选择。右下角可随时关闭。统计不含战斗日志。
+从 v0.20.0 起，点右下角版本号可[检查更新](guide.md#安装与更新)。直接运行版只下载精简程序包，完整 ZIP 和 MSI 优先使用匹配的增量包。从 v0.20.37 起，[使用统计](guide.md#可选使用统计)默认仅报次数，保留已保存的选择。右下角可随时关闭。统计不含战斗日志。
 
 </details>
 

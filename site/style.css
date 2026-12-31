@@ -55,7 +55,7 @@ nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; left
 .phone { display:none }
 .flyout { position:absolute; right:0; z-index: 2; top: calc(100% + 9px); min-width:235px; border:1px solid #3c506a; border-radius:12px; padding:6px; background:#121f34; color:#eff6ff; box-shadow:0 12px 40px #0008 }
 .flyout a { display:block; padding:9px 15px; line-height:1.55; font-size:15px; border-radius:7px }
-.flyout a:last-child { display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--gold); padding-block:12px }
+.flyout a:last-child, .flyout #online-sha { display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--gold); padding-block:10px }
 .flyout a:hover { background:#21314c }
 .flyout span { display:block; font-size:13px; color:var(--muted) }
 .flyout { text-align:left }
