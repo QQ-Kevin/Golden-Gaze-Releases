@@ -12,7 +12,7 @@
   <link rel="icon" href="site/monkey.svg" type="image/svg+xml">
   <link rel="preload" href="images/golden-gaze-hero.png" as="image">
   <link rel="stylesheet" href="site/style.css?v=gg-3">
-  <script src="site/usage.js?v=gg-3" defer></script>
+  <script src="site/usage.js?v=gg-4" defer></script>
   <script src="site/tours.js?v=gg-2" defer></script>
   <script src="site/site.js?v=gg-4" defer></script>
 </head>
@@ -49,15 +49,15 @@
       <div class="tools">
         <a class="github" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases" aria-label="GitHub 项目主页"><svg><use href="#github"/></svg><span>GitHub</span></a>
         <div class="download">
-          <a id="portable" class="main-button" data-online="true" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.38/GoldenGaze-v0.20.38-win-x64-online.exe" aria-label="下载 Windows x64 直接运行版 EXE，首次启动可能需要联网"><svg><use href="#windows"/></svg>下载火眼金睛</a>
+          <a id="portable" class="main-button" data-online="true" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.39/GoldenGaze-v0.20.39-win-x64-online.exe" aria-label="下载 Windows x64 直接运行版 EXE，首次启动可能需要联网"><svg><use href="#windows"/></svg>下载火眼金睛</a>
           <button class="main-button phone" data-copy="download"><svg><use href="#copy"/></svg>复制下载链接</button>
           <button id="options" aria-label="选择下载版本" aria-expanded="false" aria-controls="formats"><svg><use href="#angle"/></svg></button>
           <div class="flyout" id="formats" hidden>
-            <a id="online" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.38/GoldenGaze-v0.20.38-win-x64-online.exe"><b>直接运行版 <small>EXE</small></b><span>约 2 MB，首次按需联网</span></a>
-            <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.38/GoldenGaze-v0.20.38-win-x64-portable.zip"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
-            <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.38/GoldenGaze-v0.20.38-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
-            <a id="online-sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.38/SHA256-online.txt">EXE 校验值 <svg><use href="#link"/></svg></a>
-            <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.38/SHA256.txt">ZIP / MSI 校验值 <svg><use href="#link"/></svg></a>
+            <a id="online" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.39/GoldenGaze-v0.20.39-win-x64-online.exe"><b>直接运行版 <small>EXE</small></b><span>约 2 MB，首次按需联网</span></a>
+            <a id="zip" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.39/GoldenGaze-v0.20.39-win-x64-portable.zip"><b>免安装版 <small>ZIP</small></b><span>完整解压后直接运行</span></a>
+            <a id="msi" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.39/GoldenGaze-v0.20.39-win-x64-setup.msi"><b>安装版 <small>MSI</small></b><span>从桌面或开始菜单打开</span></a>
+            <a id="online-sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.39/SHA256-online.txt">EXE 校验值 <svg><use href="#link"/></svg></a>
+            <a id="sha" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.39/SHA256.txt">ZIP / MSI 校验值 <svg><use href="#link"/></svg></a>
           </div>
         </div>
         <button id="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg><use href="#menu"/></svg></button>
@@ -75,7 +75,7 @@
           <p class="benefit"><strong>团长</strong>逐波查转火，回放灭团前的站位</p>
           <p class="benefit"><strong>队员</strong>转火、打断、救场，你的贡献看得见</p>
           <div class="build-info">
-            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.38</a>
+            <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest" id="version">v0.20.39</a>
             <span>Windows x64</span><span>本地分析，日志无需上传</span>
           </div>
         </div>
@@ -146,6 +146,7 @@
       <div>
         <details><summary>战斗日志会上传吗？</summary><p>日志只在本机分析，断网也能复盘。检查更新时会访问 GitHub。从 v0.20.37 起，未作选择的客户端默认仅报次数，启动时发送版本和启动次数，另行汇总功能次数、操作结果和错误类别。已有选择继续有效。只有手动开启详细统计才会发送随机标识和前台时长。统计不含日志、角色名或文件路径，点右下角「使用统计」可随时关闭。官网统计单独选择，默认关闭。</p></details>
         <details><summary>该选哪个版本？</summary><p>如果菜单有「直接运行版」，下载 EXE 后就能双击打开。首次启动缺少兼容的 .NET 10 桌面运行库时会从微软下载约 76 MB，准备完自动进入复盘。离线使用可选自带运行库的免安装 ZIP 或完整安装版 MSI。三种方式均适用于 Windows x64。GitHub 的 Source code 压缩包里没有客户端。</p></details>
+        <details><summary>用过 v0.20.38 的 EXE，怎么升级？</summary><p>请先保存报告并退出程序，再点「下载火眼金睛」，双击新下载的 EXE。原来的桌面或下载目录里的旧文件不会自动换掉。以后用新图标启动即可。完整 ZIP 和 MSI 用户照常在软件里更新。</p></details>
         <details><summary>下载后提示“未知发布者”怎么办？</summary><p>目前客户端的更新清单带独立签名，程序包本身没有 Windows 发布者签名。请核实下载来源，直接运行版 EXE 对照同版本的 SHA256-online.txt，其他版本对照 SHA256.txt。校验不符时停止安装。<a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/blob/main/guide.md#安装与更新">查看校验步骤</a></p></details>
         <details><summary>为什么找不到上一场战斗？</summary><p>无限服的日志通常保存在 <code>World of Warcraft\_forever_\Logs\</code>，按修改时间找开团当晚的文件。<code>/combatlog</code> 是开关，重复输入会停止记录。没有记录的战斗无法补录，可以先用演示数据试用。</p></details>
         <details><summary>边打边看，怎么跟上最新一把？</summary><p>点「实时跟读」选择游戏的 Logs 目录。游戏另建日志时，程序会跟到最新文件。翻看旧战斗只会停住画面，后台继续读日志。点「跟读有更新」，选「回到最新战斗并自动跟读」即可跳回。按 F5 刷新也会保留跟读。</p></details>
@@ -158,6 +159,8 @@
         <a class="more" href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases">所有正式版本 <svg><use href="#link"/></svg></a>
       </div>
       <div id="releases">
+        <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.39">v0.20.39　修复直接运行版启动和更新 <svg><use href="#link"/></svg></a></h3>
+        <p>使用 v0.20.38 直接运行版的玩家，请重新下载一次 EXE，改用新图标。新版会优先复用可用的运行库，缺少必要文件时自动准备。选择「稍后安装」后重启软件，仍能重试精简更新。完整 ZIP 和 MSI 用户无需更换入口。</p>
         <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.38">v0.20.38　双击 EXE 直接复盘 <svg><use href="#link"/></svg></a></h3>
         <p>直接运行版约 2 MB。把战斗日志拖到 EXE 上即可打开。首次启动按需从微软下载运行库，之后可离线复盘。更新后仍用原来的 EXE。现有 ZIP 和 MSI 用户可继续在应用内升级。</p>
         <h3><a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.37">v0.20.37　使用统计 <svg><use href="#link"/></svg></a></h3>
