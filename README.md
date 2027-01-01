@@ -3,7 +3,7 @@
 <p align="center"><strong>《魔兽世界》国服无限服战斗复盘</strong>　·　Windows x64</p>
 
 <p align="center">
-  <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><strong>🌐 访问官网</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.39/GoldenGaze-v0.20.39-win-x64-online.exe"><strong>下载 EXE · 约 2 MB</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">完整 ZIP / MSI</a> · <a href="guide.md">图文指南</a>
+  <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><strong>🌐 访问官网</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.40/GoldenGaze-v0.20.40-win-x64-online.exe"><strong>下载 EXE · 约 2 MB</strong></a> · <a href="https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/latest">完整 ZIP / MSI</a> · <a href="guide.md">图文指南</a>
 </p>
 
 <a href="https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github"><img width="100%" src="images/golden-gaze-hero.png" alt="GG · 火眼金睛 · 谁在摸鱼？谁在救场？点击查看八个匿名实战案例"></a>
@@ -19,7 +19,9 @@
 
 [**▶ 在官网切换全部 8 组案例**](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github)　·　[使用指南](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#start)　·　[常见问题](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#faq)　·　[更新日志](https://qq-kevin.github.io/Golden-Gaze-Releases/?utm_source=github#updates)　·　[匿名实战图册](raid.md)
 
-**[v0.20.39](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.39)**　修复直接运行版的启动和更新。**用过 v0.20.38 的 EXE，请[重新下载一次新版 EXE](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.39/GoldenGaze-v0.20.39-win-x64-online.exe)，改用新图标打开。** 旧文件不会自动换掉。完整 ZIP 和 MSI 用户可继续在软件里更新。
+**[v0.20.40](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/tag/v0.20.40)**　新增[首领成绩表和同场 DPS 对比](guide.md#找到场次和功能)。在团队排名里一键剔除首领，也能选两名队员，找出哪些场次和技能拉开了 DPS 差距。
+
+**仍在使用 v0.20.38 的 EXE，请[重新下载一次新版 EXE](https://github.com/QQ-Kevin/Golden-Gaze-Releases/releases/download/v0.20.40/GoldenGaze-v0.20.40-win-x64-online.exe)，改用新图标打开。** 完整 ZIP 和 MSI 用户可继续在软件里更新。
 
 ## 这把怎么灭的？下把怎么打？
 
